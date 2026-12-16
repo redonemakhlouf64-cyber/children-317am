@@ -66,3 +66,39 @@ def test_no_undefined_obvious_helpers_in_scene_modules():
         calls = {n.func.id for n in ast.walk(tree)
                  if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
         assert not (calls - safe), (name, sorted(calls - safe))
+
+
+def test_cross_module_calls_match_known_arity():
+    """Calls into draw.py/sets.py from other scene modules must fit the signature."""
+    modules = ["draw.py", "sets.py", "characters.py", "fx.py", "cinema.py",
+               "shots.py"]
+    sig = {}
+    trees = {}
+    for name in modules:
+        tree = ast.parse((SCRIPTS / name).read_text())
+        trees[name] = tree
+        for n in tree.body:
+            if isinstance(n, ast.FunctionDef):
+                args = n.args.args
+                required = len(args) - len(n.args.defaults)
+                sig.setdefault(n.name, (required, len(args),
+                                        n.args.vararg is not None,
+                                        {a.arg for a in args}))
+    bad = []
+    for name, tree in trees.items():
+        for n in ast.walk(tree):
+            if not (isinstance(n, ast.Call) and isinstance(n.func, ast.Name)):
+                continue
+            hit = sig.get(n.func.id)
+            if not hit:
+                continue
+            req, total, varargs, kw_names = hit
+            if len(n.args) > total and not varargs:
+                bad.append((name, n.lineno, n.func.id, len(n.args), total))
+            if len(n.args) < req and not n.keywords and not varargs:
+                bad.append((name, n.lineno, n.func.id, f"need>={req}",
+                            len(n.args)))
+            for kw in n.keywords:
+                if kw.arg and kw.arg not in kw_names:
+                    bad.append((name, n.lineno, n.func.id, "kw:" + kw.arg))
+    assert not bad, bad[:20]
