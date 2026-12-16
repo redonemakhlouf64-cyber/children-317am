@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet pytest numpy
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Compile all scripts
+        run: python -m py_compile scripts/*.py tests/*.py
+      - name: Structural + story + caption tests
+        run: python -m pytest -q tests
+      - name: Validate series manifest and render plan
+        run: |
+          mkdir -p output
+          python - <<'EOF'
+          import json, sys
+          sys.path.insert(0, "scripts")
+          import config, render
+          assert config.validate() == [], config.validate()
+          plan = render.build_plan(1, 24, "final")
+          assert plan["frame_count"] == 1800 and len(plan["shards"]) == 24
+          series = {"series": config.SERIES_TITLE, "fps": config.FPS,
+                    "width": config.WIDTH, "height": config.HEIGHT,
+                    "episodes": [config.episode_json(i) for i in range(1, 9)]}
+          json.dump(series, open("output/series_manifest.json", "w"), indent=2)
+          print("manifest OK", sum(len(e["shots"]) for e in series["episodes"]), "shots")
+          EOF
+      - name: Generate captions for all episodes
+        run: python scripts/make_captions.py --episodes all
+      - name: Upload plan + captions
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-plan-${{ github.run_number }}
+          path: |
+            output/series_manifest.json
+            captions/*.ass
+            captions/*.srt
+          retention-days: 7

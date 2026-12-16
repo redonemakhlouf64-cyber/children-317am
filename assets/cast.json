@@ -1,0 +1,94 @@
+{
+  "series": "THE CHILDREN AT 3:17 AM",
+  "cast": {
+    "mira": {
+      "name": "Mira",
+      "kind": "adult",
+      "height_m": 1.68,
+      "skin": "#E9B98F",
+      "skin_shade": "#D19A6E",
+      "hair": "#2A1C1A",
+      "hair_style": "bun",
+      "top": "#7C5A46",
+      "top_dark": "#5E4232",
+      "bottom": "#3B3A46",
+      "shoes": "#33292A",
+      "accent": "#C9A227",
+      "eye": "#3B2A20",
+      "lips": "#B26A63",
+      "voice": {
+        "voice": "en-GB-HollieNeural",
+        "pitch": "+0Hz",
+        "rate": "+0%",
+        "role": "Mira"
+      }
+    },
+    "noor": {
+      "name": "Noor",
+      "kind": "child",
+      "height_m": 1.18,
+      "skin": "#D9A077",
+      "skin_shade": "#BD835B",
+      "hair": "#241615",
+      "hair_style": "curls",
+      "top": "#B3453F",
+      "top_dark": "#8E332F",
+      "bottom": "#B3453F",
+      "shoes": "#4A3A3A",
+      "accent": "#F2D7C0",
+      "eye": "#2A1B16",
+      "lips": "#A9605A",
+      "voice": {
+        "voice": "en-US-AnaNeural",
+        "pitch": "+6Hz",
+        "rate": "+0%",
+        "role": "Noor"
+      }
+    },
+    "sami": {
+      "name": "Sami",
+      "kind": "child",
+      "height_m": 1.38,
+      "skin": "#E2AE83",
+      "skin_shade": "#C48F66",
+      "hair": "#1E1512",
+      "hair_style": "short",
+      "top": "#3E5B8C",
+      "top_dark": "#2D456D",
+      "bottom": "#2F3542",
+      "shoes": "#3A3F4A",
+      "accent": "#C8D3E6",
+      "eye": "#241A16",
+      "lips": "#A05C55",
+      "voice": {
+        "voice": "en-US-AndrewNeural",
+        "pitch": "+46Hz",
+        "rate": "+6%",
+        "role": "Sami"
+      }
+    },
+    "lily": {
+      "name": "Lily",
+      "kind": "child",
+      "height_m": 1.24,
+      "skin": "#E7D8CF",
+      "skin_shade": "#C9B6AB",
+      "hair": "#141114",
+      "hair_style": "wet_long",
+      "top": "#D9D6D0",
+      "top_dark": "#B7B2AB",
+      "bottom": "#D9D6D0",
+      "shoes": "#8E8A85",
+      "accent": "#8FA6A0",
+      "eye": "#0E0D10",
+      "lips": "#9C7D7B",
+      "voice": {
+        "voice": "en-US-AvaNeural",
+        "pitch": "-14Hz",
+        "rate": "-12%",
+        "role": "Lily"
+      }
+    }
+  },
+  "design_rule": "Declared once here; every episode reuses the same builders."
+}

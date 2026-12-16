@@ -1,0 +1,46 @@
+[Script Info]
+Title: THE CHILDREN AT 3:17 AM - Episode 4: Don't Look Through the Window
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,DejaVu Sans,54,&H00F2EEE8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0.4,0,1,3.2,1.2,2,96,96,340,1
+Style: Speaker,DejaVu Sans,34,&H00C8C8C8,&H000000FF,&H00101010,&H78000000,1,0,0,0,100,100,1.4,0,1,2.6,0.8,2,96,96,392,1
+Style: Title,DejaVu Sans,46,&H00E8E2D8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,2.6,0,1,2.8,0,8,120,120,300,1
+Style: Kicker,DejaVu Sans,26,&H0098A0A8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,4.0,0,1,2.0,0,8,120,120,366,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.35,0:00:03.30,Title,,0,0,0,,{\fad(260,420)}Don't Look Through the Window
+Dialogue: 1,0:00:00.55,0:00:03.30,Kicker,,0,0,0,,{\fad(300,420)}EPISODE 4 OF 8
+Dialogue: 2,0:00:00.54,0:00:04.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}Rule one: never look at the garden\Nafter midnight.
+Dialogue: 2,0:00:00.54,0:00:04.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:06.44,0:00:09.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}Mum... she's in the garden.
+Dialogue: 2,0:00:06.44,0:00:09.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:12.24,0:00:14.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}Noor. Come and see.
+Dialogue: 2,0:00:12.24,0:00:14.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY
+Dialogue: 2,0:00:16.84,0:00:20.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}Mum! She's outside! Don't look at her!
+Dialogue: 2,0:00:16.84,0:00:20.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:22.24,0:00:24.86,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}There's no one in the garden, Noor.
+Dialogue: 2,0:00:22.24,0:00:24.86,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:25.44,0:00:27.16,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}Lightning showed her the end of\Nthe hallway.
+Dialogue: 2,0:00:25.44,0:00:27.16,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:28.44,0:00:30.86,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}It's only our reflection.
+Dialogue: 2,0:00:28.44,0:00:30.86,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:31.44,0:00:32.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}The reflection had one more hand.
+Dialogue: 2,0:00:31.44,0:00:32.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:34.44,0:00:36.76,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}You're looking the wrong way.
+Dialogue: 2,0:00:34.44,0:00:36.76,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY
+Dialogue: 2,0:00:38.64,0:00:42.96,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}She was never outside. She was\Nnever outside.
+Dialogue: 2,0:00:38.64,0:00:42.96,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:44.54,0:00:47.86,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}One. Two. Three. One. Two. Three.
+Dialogue: 2,0:00:44.54,0:00:47.86,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:49.34,0:00:53.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}The wet prints walked into the wall.
+Dialogue: 2,0:00:49.34,0:00:53.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:55.74,0:00:57.46,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}Let me in.
+Dialogue: 2,0:00:55.74,0:00:57.46,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY

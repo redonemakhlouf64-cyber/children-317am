@@ -1,0 +1,50 @@
+[Script Info]
+Title: THE CHILDREN AT 3:17 AM - Episode 2: Someone Is Upstairs
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,DejaVu Sans,54,&H00F2EEE8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0.4,0,1,3.2,1.2,2,96,96,340,1
+Style: Speaker,DejaVu Sans,34,&H00C8C8C8,&H000000FF,&H00101010,&H78000000,1,0,0,0,100,100,1.4,0,1,2.6,0.8,2,96,96,392,1
+Style: Title,DejaVu Sans,46,&H00E8E2D8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,2.6,0,1,2.8,0,8,120,120,300,1
+Style: Kicker,DejaVu Sans,26,&H0098A0A8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,4.0,0,1,2.0,0,8,120,120,366,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.35,0:00:03.30,Title,,0,0,0,,{\fad(260,420)}Someone Is Upstairs
+Dialogue: 1,0:00:00.55,0:00:03.30,Kicker,,0,0,0,,{\fad(300,420)}EPISODE 2 OF 8
+Dialogue: 2,0:00:00.44,0:00:02.76,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}The attic had been sealed for\Nforty years.
+Dialogue: 2,0:00:00.44,0:00:02.76,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:03.64,0:00:04.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}Mum...?
+Dialogue: 2,0:00:03.64,0:00:04.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:06.04,0:00:09.76,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}It's just the pipes. It's just\Nthe pipes.
+Dialogue: 2,0:00:06.04,0:00:09.76,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:11.34,0:00:14.06,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}But pipes do not take steps.
+Dialogue: 2,0:00:11.34,0:00:14.06,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:17.24,0:00:20.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}Hello? Is someone up here?
+Dialogue: 2,0:00:17.24,0:00:20.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:21.64,0:00:25.96,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}Someone had been living in the dust.
+Dialogue: 2,0:00:21.64,0:00:25.96,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:27.44,0:00:31.36,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}That's us. But... there's three of us.
+Dialogue: 2,0:00:27.44,0:00:31.36,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:34.34,0:00:36.06,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}You forgot me.
+Dialogue: 2,0:00:34.34,0:00:36.06,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY
+Dialogue: 2,0:00:38.14,0:00:39.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}Mum! MUM!
+Dialogue: 2,0:00:38.14,0:00:39.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:40.34,0:00:42.86,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}The hatch closed by itself.
+Dialogue: 2,0:00:40.34,0:00:42.86,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:44.54,0:00:47.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}Sami, your hands are freezing.
+Dialogue: 2,0:00:44.54,0:00:47.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:49.24,0:00:50.46,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}Where were you?
+Dialogue: 2,0:00:49.24,0:00:50.46,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:51.14,0:00:52.06,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}Upstairs.
+Dialogue: 2,0:00:51.14,0:00:52.06,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:52.74,0:00:54.16,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}Sami. This house has no upstairs.
+Dialogue: 2,0:00:52.74,0:00:54.16,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:55.14,0:00:59.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}There was only wallpaper where the\Nstairs had been.
+Dialogue: 2,0:00:55.14,0:00:59.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR

@@ -1,0 +1,48 @@
+[Script Info]
+Title: THE CHILDREN AT 3:17 AM - Episode 7: They Know Your Name
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,DejaVu Sans,54,&H00F2EEE8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0.4,0,1,3.2,1.2,2,96,96,340,1
+Style: Speaker,DejaVu Sans,34,&H00C8C8C8,&H000000FF,&H00101010,&H78000000,1,0,0,0,100,100,1.4,0,1,2.6,0.8,2,96,96,392,1
+Style: Title,DejaVu Sans,46,&H00E8E2D8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,2.6,0,1,2.8,0,8,120,120,300,1
+Style: Kicker,DejaVu Sans,26,&H0098A0A8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,4.0,0,1,2.0,0,8,120,120,366,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.35,0:00:03.30,Title,,0,0,0,,{\fad(260,420)}They Know Your Name
+Dialogue: 1,0:00:00.55,0:00:03.30,Kicker,,0,0,0,,{\fad(300,420)}EPISODE 7 OF 8
+Dialogue: 2,0:00:01.04,0:00:03.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}Mira. Mira. Mira.
+Dialogue: 2,0:00:01.04,0:00:03.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:03.94,0:00:05.16,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}No one had called me that since I\Nwas nine.
+Dialogue: 2,0:00:03.94,0:00:05.16,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:06.34,0:00:08.86,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}How do you know that name?
+Dialogue: 2,0:00:06.34,0:00:08.86,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:11.44,0:00:15.06,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}Lily says you had another little girl.
+Dialogue: 2,0:00:11.44,0:00:15.06,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:16.94,0:00:20.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}She says you left her in the dark.
+Dialogue: 2,0:00:16.94,0:00:20.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:22.44,0:00:26.06,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}Lily Ward. Born... 3:17 in the morning.
+Dialogue: 2,0:00:22.44,0:00:26.06,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:28.34,0:00:31.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}I didn't leave you. I lost you.
+Dialogue: 2,0:00:28.34,0:00:31.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:33.44,0:00:37.36,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}You locked the door and went back\Nto sleep.
+Dialogue: 2,0:00:33.44,0:00:37.36,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY
+Dialogue: 2,0:00:38.64,0:00:42.36,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}At 3:17, the knocking started again.
+Dialogue: 2,0:00:38.64,0:00:42.36,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:43.94,0:00:46.76,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}Say her name, Mummy.
+Dialogue: 2,0:00:43.94,0:00:46.76,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY
+Dialogue: 2,0:00:47.04,0:00:48.16,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}They wanted me to say it out loud.
+Dialogue: 2,0:00:47.04,0:00:48.16,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:49.74,0:00:50.50,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}Lily.
+Dialogue: 2,0:00:49.74,0:00:50.50,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:55.74,0:00:57.46,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}Now say mine.
+Dialogue: 2,0:00:55.74,0:00:57.46,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY
+Dialogue: 2,0:00:58.14,0:00:59.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}Noor's bed was empty.
+Dialogue: 2,0:00:58.14,0:00:59.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR

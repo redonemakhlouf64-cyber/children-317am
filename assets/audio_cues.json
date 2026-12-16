@@ -1,0 +1,965 @@
+{
+  "cues": {
+    "rain_start": [
+      {
+        "episode": 1,
+        "shot": "s01",
+        "at": 0.0
+      }
+    ],
+    "thunder_far": [
+      {
+        "episode": 1,
+        "shot": "s01",
+        "at": 2.6
+      },
+      {
+        "episode": 4,
+        "shot": "s02",
+        "at": 1.2
+      },
+      {
+        "episode": 8,
+        "shot": "s01",
+        "at": 2.0
+      }
+    ],
+    "knock_three": [
+      {
+        "episode": 1,
+        "shot": "s02",
+        "at": 0.9
+      },
+      {
+        "episode": 1,
+        "shot": "s02",
+        "at": 3.1
+      },
+      {
+        "episode": 1,
+        "shot": "s03",
+        "at": 2.8
+      },
+      {
+        "episode": 5,
+        "shot": "s11",
+        "at": 2.8
+      },
+      {
+        "episode": 7,
+        "shot": "s08",
+        "at": 1.4
+      },
+      {
+        "episode": 7,
+        "shot": "s08",
+        "at": 3.6
+      },
+      {
+        "episode": 8,
+        "shot": "s02",
+        "at": 1.2
+      },
+      {
+        "episode": 8,
+        "shot": "s02",
+        "at": 3.4
+      },
+      {
+        "episode": 8,
+        "shot": "s11",
+        "at": 3.0
+      },
+      {
+        "episode": 8,
+        "shot": "s12",
+        "at": 1.4
+      }
+    ],
+    "rain_soft": [
+      {
+        "episode": 1,
+        "shot": "s03",
+        "at": 0.0
+      },
+      {
+        "episode": 2,
+        "shot": "s09",
+        "at": 0.0
+      },
+      {
+        "episode": 3,
+        "shot": "s06",
+        "at": 0.0
+      },
+      {
+        "episode": 4,
+        "shot": "s04",
+        "at": 0.0
+      },
+      {
+        "episode": 7,
+        "shot": "s03",
+        "at": 0.0
+      },
+      {
+        "episode": 8,
+        "shot": "s01",
+        "at": 0.0
+      }
+    ],
+    "footsteps_slow": [
+      {
+        "episode": 1,
+        "shot": "s04",
+        "at": 0.4
+      },
+      {
+        "episode": 2,
+        "shot": "s02",
+        "at": 0.3
+      },
+      {
+        "episode": 4,
+        "shot": "s05",
+        "at": 0.3
+      }
+    ],
+    "house_creak": [
+      {
+        "episode": 1,
+        "shot": "s04",
+        "at": 3.2
+      },
+      {
+        "episode": 1,
+        "shot": "s07",
+        "at": 4.0
+      },
+      {
+        "episode": 2,
+        "shot": "s02",
+        "at": 2.5
+      },
+      {
+        "episode": 2,
+        "shot": "s11",
+        "at": 1.6
+      }
+    ],
+    "door_open": [
+      {
+        "episode": 1,
+        "shot": "s05",
+        "at": 2.3
+      },
+      {
+        "episode": 6,
+        "shot": "s02",
+        "at": 1.0
+      },
+      {
+        "episode": 6,
+        "shot": "s04",
+        "at": 0.8
+      },
+      {
+        "episode": 8,
+        "shot": "s08",
+        "at": 1.4
+      }
+    ],
+    "rain_loud": [
+      {
+        "episode": 1,
+        "shot": "s05",
+        "at": 2.5
+      },
+      {
+        "episode": 1,
+        "shot": "s06",
+        "at": 0.0
+      },
+      {
+        "episode": 4,
+        "shot": "s01",
+        "at": 0.0
+      },
+      {
+        "episode": 4,
+        "shot": "s03",
+        "at": 0.0
+      },
+      {
+        "episode": 4,
+        "shot": "s08",
+        "at": 0.0
+      }
+    ],
+    "thunder_near": [
+      {
+        "episode": 1,
+        "shot": "s05",
+        "at": 5.6
+      },
+      {
+        "episode": 1,
+        "shot": "s10",
+        "at": 1.4
+      },
+      {
+        "episode": 4,
+        "shot": "s05",
+        "at": 3.2
+      },
+      {
+        "episode": 4,
+        "shot": "s08",
+        "at": 2.8
+      },
+      {
+        "episode": 8,
+        "shot": "s10",
+        "at": 3.6
+      }
+    ],
+    "heartbeat": [
+      {
+        "episode": 1,
+        "shot": "s07",
+        "at": 0.5
+      },
+      {
+        "episode": 2,
+        "shot": "s05",
+        "at": 3.0
+      },
+      {
+        "episode": 2,
+        "shot": "s08",
+        "at": 2.0
+      },
+      {
+        "episode": 3,
+        "shot": "s08",
+        "at": 0.4
+      },
+      {
+        "episode": 4,
+        "shot": "s04",
+        "at": 1.0
+      },
+      {
+        "episode": 5,
+        "shot": "s06",
+        "at": 3.0
+      },
+      {
+        "episode": 5,
+        "shot": "s08",
+        "at": 2.2
+      },
+      {
+        "episode": 6,
+        "shot": "s01",
+        "at": 1.2
+      },
+      {
+        "episode": 6,
+        "shot": "s03",
+        "at": 2.0
+      },
+      {
+        "episode": 7,
+        "shot": "s02",
+        "at": 1.0
+      },
+      {
+        "episode": 8,
+        "shot": "s05",
+        "at": 0.8
+      }
+    ],
+    "footstep_wood": [
+      {
+        "episode": 1,
+        "shot": "s08",
+        "at": 1.0
+      },
+      {
+        "episode": 2,
+        "shot": "s03",
+        "at": 1.5
+      },
+      {
+        "episode": 6,
+        "shot": "s07",
+        "at": 0.4
+      }
+    ],
+    "clock_tick": [
+      {
+        "episode": 1,
+        "shot": "s09",
+        "at": 0.2
+      },
+      {
+        "episode": 2,
+        "shot": "s10",
+        "at": 0.5
+      },
+      {
+        "episode": 3,
+        "shot": "s01",
+        "at": 0.4
+      },
+      {
+        "episode": 3,
+        "shot": "s08",
+        "at": 1.4
+      },
+      {
+        "episode": 6,
+        "shot": "s05",
+        "at": 0.3
+      },
+      {
+        "episode": 7,
+        "shot": "s01",
+        "at": 0.4
+      },
+      {
+        "episode": 8,
+        "shot": "s01",
+        "at": 3.2
+      }
+    ],
+    "clock_stop": [
+      {
+        "episode": 1,
+        "shot": "s09",
+        "at": 3.4
+      },
+      {
+        "episode": 6,
+        "shot": "s05",
+        "at": 2.8
+      }
+    ],
+    "sting_low": [
+      {
+        "episode": 1,
+        "shot": "s10",
+        "at": 2.8
+      },
+      {
+        "episode": 2,
+        "shot": "s05",
+        "at": 2.2
+      },
+      {
+        "episode": 2,
+        "shot": "s07",
+        "at": 3.6
+      },
+      {
+        "episode": 2,
+        "shot": "s09",
+        "at": 3.2
+      },
+      {
+        "episode": 3,
+        "shot": "s03",
+        "at": 2.0
+      },
+      {
+        "episode": 3,
+        "shot": "s07",
+        "at": 3.0
+      },
+      {
+        "episode": 3,
+        "shot": "s10",
+        "at": 3.2
+      },
+      {
+        "episode": 4,
+        "shot": "s02",
+        "at": 3.8
+      },
+      {
+        "episode": 4,
+        "shot": "s06",
+        "at": 4.0
+      },
+      {
+        "episode": 4,
+        "shot": "s10",
+        "at": 3.6
+      },
+      {
+        "episode": 5,
+        "shot": "s01",
+        "at": 3.0
+      },
+      {
+        "episode": 5,
+        "shot": "s04",
+        "at": 4.2
+      },
+      {
+        "episode": 5,
+        "shot": "s09",
+        "at": 2.6
+      },
+      {
+        "episode": 6,
+        "shot": "s02",
+        "at": 2.6
+      },
+      {
+        "episode": 6,
+        "shot": "s03",
+        "at": 4.4
+      },
+      {
+        "episode": 6,
+        "shot": "s06",
+        "at": 2.2
+      },
+      {
+        "episode": 6,
+        "shot": "s08",
+        "at": 3.0
+      },
+      {
+        "episode": 6,
+        "shot": "s10",
+        "at": 3.2
+      },
+      {
+        "episode": 6,
+        "shot": "s11",
+        "at": 2.4
+      },
+      {
+        "episode": 7,
+        "shot": "s03",
+        "at": 3.0
+      },
+      {
+        "episode": 7,
+        "shot": "s05",
+        "at": 3.6
+      },
+      {
+        "episode": 7,
+        "shot": "s07",
+        "at": 3.6
+      },
+      {
+        "episode": 7,
+        "shot": "s10",
+        "at": 0.8
+      },
+      {
+        "episode": 8,
+        "shot": "s03",
+        "at": 2.2
+      },
+      {
+        "episode": 8,
+        "shot": "s04",
+        "at": 1.0
+      },
+      {
+        "episode": 8,
+        "shot": "s06",
+        "at": 1.4
+      },
+      {
+        "episode": 8,
+        "shot": "s09",
+        "at": 2.0
+      },
+      {
+        "episode": 8,
+        "shot": "s10",
+        "at": 1.0
+      }
+    ],
+    "whisper_soft": [
+      {
+        "episode": 1,
+        "shot": "s11",
+        "at": 1.2
+      },
+      {
+        "episode": 2,
+        "shot": "s07",
+        "at": 1.4
+      },
+      {
+        "episode": 3,
+        "shot": "s07",
+        "at": 1.4
+      },
+      {
+        "episode": 3,
+        "shot": "s11",
+        "at": 1.6
+      },
+      {
+        "episode": 4,
+        "shot": "s07",
+        "at": 1.2
+      },
+      {
+        "episode": 4,
+        "shot": "s09",
+        "at": 0.8
+      },
+      {
+        "episode": 6,
+        "shot": "s10",
+        "at": 0.8
+      },
+      {
+        "episode": 7,
+        "shot": "s01",
+        "at": 0.8
+      },
+      {
+        "episode": 7,
+        "shot": "s07",
+        "at": 1.0
+      },
+      {
+        "episode": 7,
+        "shot": "s09",
+        "at": 0.6
+      },
+      {
+        "episode": 7,
+        "shot": "s11",
+        "at": 4.2
+      },
+      {
+        "episode": 8,
+        "shot": "s07",
+        "at": 1.2
+      }
+    ],
+    "sting_high": [
+      {
+        "episode": 1,
+        "shot": "s11",
+        "at": 3.0
+      },
+      {
+        "episode": 2,
+        "shot": "s06",
+        "at": 4.2
+      },
+      {
+        "episode": 2,
+        "shot": "s11",
+        "at": 3.0
+      },
+      {
+        "episode": 3,
+        "shot": "s05",
+        "at": 3.4
+      },
+      {
+        "episode": 3,
+        "shot": "s09",
+        "at": 2.4
+      },
+      {
+        "episode": 3,
+        "shot": "s11",
+        "at": 3.6
+      },
+      {
+        "episode": 4,
+        "shot": "s03",
+        "at": 2.6
+      },
+      {
+        "episode": 4,
+        "shot": "s07",
+        "at": 3.4
+      },
+      {
+        "episode": 4,
+        "shot": "s11",
+        "at": 3.2
+      },
+      {
+        "episode": 5,
+        "shot": "s05",
+        "at": 3.2
+      },
+      {
+        "episode": 5,
+        "shot": "s07",
+        "at": 2.0
+      },
+      {
+        "episode": 5,
+        "shot": "s10",
+        "at": 3.6
+      },
+      {
+        "episode": 6,
+        "shot": "s04",
+        "at": 2.8
+      },
+      {
+        "episode": 6,
+        "shot": "s07",
+        "at": 4.6
+      },
+      {
+        "episode": 6,
+        "shot": "s09",
+        "at": 3.0
+      },
+      {
+        "episode": 7,
+        "shot": "s04",
+        "at": 3.4
+      },
+      {
+        "episode": 7,
+        "shot": "s06",
+        "at": 3.4
+      },
+      {
+        "episode": 7,
+        "shot": "s09",
+        "at": 3.4
+      },
+      {
+        "episode": 7,
+        "shot": "s11",
+        "at": 2.0
+      },
+      {
+        "episode": 8,
+        "shot": "s05",
+        "at": 3.8
+      },
+      {
+        "episode": 8,
+        "shot": "s07",
+        "at": 3.4
+      },
+      {
+        "episode": 8,
+        "shot": "s11",
+        "at": 4.4
+      },
+      {
+        "episode": 8,
+        "shot": "s12",
+        "at": 3.8
+      }
+    ],
+    "footstep_above": [
+      {
+        "episode": 2,
+        "shot": "s01",
+        "at": 0.5
+      },
+      {
+        "episode": 2,
+        "shot": "s01",
+        "at": 1.9
+      },
+      {
+        "episode": 2,
+        "shot": "s01",
+        "at": 3.4
+      }
+    ],
+    "bulb_buzz": [
+      {
+        "episode": 2,
+        "shot": "s03",
+        "at": 0.0
+      },
+      {
+        "episode": 5,
+        "shot": "s01",
+        "at": 0.0
+      }
+    ],
+    "hatch_creak": [
+      {
+        "episode": 2,
+        "shot": "s04",
+        "at": 0.8
+      }
+    ],
+    "wind_high": [
+      {
+        "episode": 2,
+        "shot": "s04",
+        "at": 2.0
+      }
+    ],
+    "paper_touch": [
+      {
+        "episode": 2,
+        "shot": "s06",
+        "at": 1.0
+      },
+      {
+        "episode": 3,
+        "shot": "s05",
+        "at": 0.6
+      },
+      {
+        "episode": 5,
+        "shot": "s05",
+        "at": 1.0
+      },
+      {
+        "episode": 7,
+        "shot": "s04",
+        "at": 0.6
+      }
+    ],
+    "run_wood": [
+      {
+        "episode": 2,
+        "shot": "s08",
+        "at": 0.2
+      },
+      {
+        "episode": 6,
+        "shot": "s03",
+        "at": 0.2
+      }
+    ],
+    "door_slam": [
+      {
+        "episode": 2,
+        "shot": "s08",
+        "at": 4.4
+      },
+      {
+        "episode": 5,
+        "shot": "s08",
+        "at": 1.0
+      },
+      {
+        "episode": 8,
+        "shot": "s10",
+        "at": 2.0
+      }
+    ],
+    "kitchen_hum": [
+      {
+        "episode": 2,
+        "shot": "s10",
+        "at": 0.0
+      },
+      {
+        "episode": 3,
+        "shot": "s01",
+        "at": 0.0
+      }
+    ],
+    "cutlery": [
+      {
+        "episode": 3,
+        "shot": "s02",
+        "at": 1.2
+      }
+    ],
+    "flies_buzz": [
+      {
+        "episode": 3,
+        "shot": "s03",
+        "at": 3.6
+      }
+    ],
+    "phone_ring": [
+      {
+        "episode": 3,
+        "shot": "s04",
+        "at": 0.4
+      }
+    ],
+    "phone_click": [
+      {
+        "episode": 3,
+        "shot": "s04",
+        "at": 1.2
+      }
+    ],
+    "glass_tap": [
+      {
+        "episode": 4,
+        "shot": "s01",
+        "at": 1.6
+      },
+      {
+        "episode": 4,
+        "shot": "s06",
+        "at": 2.0
+      },
+      {
+        "episode": 4,
+        "shot": "s11",
+        "at": 1.0
+      },
+      {
+        "episode": 6,
+        "shot": "s08",
+        "at": 1.0
+      }
+    ],
+    "breath_shaky": [
+      {
+        "episode": 4,
+        "shot": "s09",
+        "at": 2.0
+      },
+      {
+        "episode": 6,
+        "shot": "s07",
+        "at": 2.0
+      },
+      {
+        "episode": 7,
+        "shot": "s06",
+        "at": 1.0
+      },
+      {
+        "episode": 8,
+        "shot": "s04",
+        "at": 2.4
+      },
+      {
+        "episode": 8,
+        "shot": "s06",
+        "at": 2.0
+      }
+    ],
+    "drip": [
+      {
+        "episode": 4,
+        "shot": "s10",
+        "at": 0.4
+      },
+      {
+        "episode": 5,
+        "shot": "s01",
+        "at": 1.4
+      },
+      {
+        "episode": 5,
+        "shot": "s02",
+        "at": 2.2
+      }
+    ],
+    "voice_far": [
+      {
+        "episode": 5,
+        "shot": "s02",
+        "at": 0.6
+      }
+    ],
+    "tape_click": [
+      {
+        "episode": 5,
+        "shot": "s03",
+        "at": 0.8
+      }
+    ],
+    "tape_hiss": [
+      {
+        "episode": 5,
+        "shot": "s03",
+        "at": 1.2
+      },
+      {
+        "episode": 5,
+        "shot": "s11",
+        "at": 0.0
+      }
+    ],
+    "tape_voice": [
+      {
+        "episode": 5,
+        "shot": "s04",
+        "at": 1.0
+      }
+    ],
+    "drain_gurgle": [
+      {
+        "episode": 5,
+        "shot": "s06",
+        "at": 1.2
+      }
+    ],
+    "water_rise": [
+      {
+        "episode": 5,
+        "shot": "s07",
+        "at": 0.6
+      }
+    ],
+    "bulb_pop": [
+      {
+        "episode": 5,
+        "shot": "s10",
+        "at": 2.4
+      },
+      {
+        "episode": 7,
+        "shot": "s10",
+        "at": 3.4
+      }
+    ],
+    "keys": [
+      {
+        "episode": 6,
+        "shot": "s01",
+        "at": 0.4
+      }
+    ],
+    "wall_thump": [
+      {
+        "episode": 6,
+        "shot": "s09",
+        "at": 1.2
+      }
+    ],
+    "house_breath": [
+      {
+        "episode": 6,
+        "shot": "s11",
+        "at": 4.2
+      }
+    ],
+    "box_open": [
+      {
+        "episode": 7,
+        "shot": "s05",
+        "at": 1.0
+      }
+    ],
+    "dawn_chime": [
+      {
+        "episode": 8,
+        "shot": "s08",
+        "at": 2.6
+      }
+    ]
+  }
+}

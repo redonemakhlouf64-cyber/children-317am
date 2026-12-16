@@ -1,0 +1,101 @@
+{
+  "render": {
+    "preview": {
+      "width": 540,
+      "height": 960,
+      "samples": 4,
+      "denoise": true,
+      "engine": "CYCLES"
+    },
+    "draft": {
+      "width": 720,
+      "height": 1280,
+      "samples": 8,
+      "denoise": true,
+      "engine": "CYCLES"
+    },
+    "standard": {
+      "width": 1080,
+      "height": 1920,
+      "samples": 16,
+      "denoise": true,
+      "engine": "CYCLES"
+    },
+    "final": {
+      "width": 1080,
+      "height": 1920,
+      "samples": 32,
+      "denoise": true,
+      "engine": "CYCLES"
+    },
+    "4k": {
+      "width": 2160,
+      "height": 3840,
+      "samples": 32,
+      "denoise": true,
+      "engine": "CYCLES"
+    },
+    "eevee": {
+      "width": 1080,
+      "height": 1920,
+      "samples": 16,
+      "denoise": true,
+      "engine": "EEVEE"
+    }
+  },
+  "camera": [
+    "establish",
+    "medium",
+    "close",
+    "ecu",
+    "low",
+    "high",
+    "ots",
+    "track",
+    "push",
+    "pull",
+    "crane",
+    "handheld",
+    "pov",
+    "tilt",
+    "orbit",
+    "follow"
+  ],
+  "actions": [
+    "idle",
+    "sleep",
+    "wake",
+    "walk",
+    "run",
+    "look",
+    "reach",
+    "open",
+    "climb",
+    "cower",
+    "sit",
+    "stand",
+    "point",
+    "hide",
+    "cry",
+    "grab",
+    "freeze",
+    "peek",
+    "count",
+    "wave",
+    "kneel",
+    "hold"
+  ],
+  "fx": [
+    "rain",
+    "heavy_rain",
+    "fog",
+    "dust",
+    "lightning",
+    "flicker",
+    "wet",
+    "smoke",
+    "reflection",
+    "embers",
+    "dawn_light"
+  ]
+}

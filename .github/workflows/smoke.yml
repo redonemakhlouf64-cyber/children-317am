@@ -1,0 +1,95 @@
+name: Scene smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      episodes:
+        description: "Episodes to build (e.g. 1 or 1,3,8 or all)"
+        required: true
+        default: "all"
+      preset:
+        description: "Build preset (preview is enough; stills are rendered at it)"
+        required: true
+        type: choice
+        default: preview
+        options: [preview, draft, standard]
+      render_stills:
+        description: "Render one frame per shot"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Install ffmpeg + fonts + python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python3 -m pip install --quiet numpy pytest
+
+      - name: Pure-python contract tests
+        run: python3 -m pytest -q tests
+
+      - name: Build every shot (and optionally render one still each)
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.render_stills }}" = "true" ]; then FLAGS="--smoke-render"; fi
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- \
+            --episode 0 --smoke --preset "${{ inputs.preset }}" \
+            --out output/smoke $FLAGS
+          python3 - <<'EOF'
+          import json
+          r = json.load(open("output/smoke/smoke_report.json"))
+          assert r["total_shots"] == 89, r["total_shots"]
+          print("SMOKE_OK", r["total_shots"], "shots", r["seconds"], "s")
+          EOF
+
+      - name: Export + reopen one .blend (delivery path)
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/export_blend.py -- \
+            --episode 1 --preset preview --out output/smoke/blends --shots s01,s05
+          FIRST=$(ls output/smoke/blends/*.blend | head -1)
+          "$BLENDER_BIN" -b --python-exit-code 1 "$FIRST" --python-expr "
+          import bpy
+          sc = bpy.context.scene
+          assert sc.camera is not None
+          assert len(sc.objects) > 20, len(sc.objects)
+          print('BLEND_SMOKE_OK', sc.name, len(sc.objects))
+          " --render-output output/smoke/blend_frame_ --render-frame 1
+          ls -la output/smoke/blend_frame_0001.png
+
+      - name: Upload smoke stills + report
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ github.run_number }}
+          path: |
+            output/smoke/*.png
+            output/smoke/smoke_report.json
+            output/smoke/meta_ep*.json
+          retention-days: 14

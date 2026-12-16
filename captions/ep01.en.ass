@@ -1,0 +1,50 @@
+[Script Info]
+Title: THE CHILDREN AT 3:17 AM - Episode 1: The Knock at 3:17 AM
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dialogue,DejaVu Sans,54,&H00F2EEE8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,0.4,0,1,3.2,1.2,2,96,96,340,1
+Style: Speaker,DejaVu Sans,34,&H00C8C8C8,&H000000FF,&H00101010,&H78000000,1,0,0,0,100,100,1.4,0,1,2.6,0.8,2,96,96,392,1
+Style: Title,DejaVu Sans,46,&H00E8E2D8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,2.6,0,1,2.8,0,8,120,120,300,1
+Style: Kicker,DejaVu Sans,26,&H0098A0A8,&H000000FF,&H00101010,&H78000000,0,0,0,0,100,100,4.0,0,1,2.0,0,8,120,120,366,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.35,0:00:03.30,Title,,0,0,0,,{\fad(260,420)}The Knock at 3:17 AM
+Dialogue: 1,0:00:00.55,0:00:03.30,Kicker,,0,0,0,,{\fad(300,420)}THE CHILDREN AT 3:17 AM  ·  EPISODE 1 OF 8
+Dialogue: 2,0:00:00.64,0:00:04.36,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}Some houses wait for you to fall asleep.
+Dialogue: 2,0:00:00.64,0:00:04.36,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:05.54,0:00:08.96,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}This one waits for 3:17.
+Dialogue: 2,0:00:05.54,0:00:08.96,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:11.04,0:00:13.86,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00A8B8E8&\i0}{\fs54\bord3.2\shad1.2}Mum... someone's at the door.
+Dialogue: 2,0:00:11.04,0:00:13.86,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00A8B8E8&}NOOR
+Dialogue: 2,0:00:15.04,0:00:17.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}We had been in the house six days.
+Dialogue: 2,0:00:15.04,0:00:17.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:18.14,0:00:20.26,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}Sami? Noor? Stay in your rooms.
+Dialogue: 2,0:00:18.14,0:00:20.26,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:23.44,0:00:24.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}Hello?
+Dialogue: 2,0:00:23.44,0:00:24.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:25.34,0:00:27.06,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}There was no one there.
+Dialogue: 2,0:00:25.34,0:00:27.06,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:28.14,0:00:32.46,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}Only wet footprints, small ones,\Nwalking in.
+Dialogue: 2,0:00:28.14,0:00:32.46,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:34.04,0:00:37.36,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}They stop in the middle of the room.
+Dialogue: 2,0:00:34.04,0:00:37.36,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:38.04,0:00:39.66,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}There were no prints going out.
+Dialogue: 2,0:00:38.04,0:00:39.66,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:40.84,0:00:42.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00B8D0B8&\i0}{\fs54\bord3.2\shad1.2}Mum? Who was it?
+Dialogue: 2,0:00:40.84,0:00:42.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00B8D0B8&}SAMI
+Dialogue: 2,0:00:43.24,0:00:45.56,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00E6D9C3&\i0}{\fs54\bord3.2\shad1.2}No one, Sami. Go back to bed.
+Dialogue: 2,0:00:43.24,0:00:45.56,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00E6D9C3&}MIRA
+Dialogue: 2,0:00:46.64,0:00:50.76,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}At 3:17 exactly, the knocking stopped.
+Dialogue: 2,0:00:46.64,0:00:50.76,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:52.54,0:00:55.46,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00C8C8C8&\i1}{\fs54\bord3.2\shad1.2}But something was still awake.
+Dialogue: 2,0:00:52.54,0:00:55.46,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00C8C8C8&}NARRATOR
+Dialogue: 2,0:00:57.44,0:00:59.16,Dialogue,,0,0,0,,{\an2\pos(540,1536)\c&H00D8B8D8&\i0}{\fs54\bord3.2\shad1.2}You opened it.
+Dialogue: 2,0:00:57.44,0:00:59.16,Speaker,,0,0,0,,{\an2\pos(540,1462)\c&H00D8B8D8&}LILY

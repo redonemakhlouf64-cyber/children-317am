@@ -1,0 +1,41 @@
+name: Full series (8 episodes)
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Quality preset for all eight episodes"
+        required: true
+        type: choice
+        default: final
+        options: [preview, standard, final]
+      shards:
+        description: "Shards per episode"
+        required: true
+        default: "24"
+      save_blend:
+        description: "Export .blend packages too"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: series-${{ inputs.preset }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  episodes:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        episode: ["1", "2", "3", "4", "5", "6", "7", "8"]
+    uses: ./.github/workflows/episode.yml
+    with:
+      episode: ${{ matrix.episode }}
+      preset: ${{ inputs.preset }}
+      shards: ${{ inputs.shards }}
+      save_blend: ${{ inputs.save_blend }}

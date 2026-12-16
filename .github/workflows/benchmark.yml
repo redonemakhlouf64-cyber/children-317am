@@ -1,0 +1,113 @@
+name: Render benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Preset to measure (final = 1080x1920, 32 spp Cycles CPU)"
+        required: true
+        type: choice
+        default: final
+        options: [preview, draft, standard, final, eevee]
+      episode:
+        description: "Episode number"
+        required: true
+        default: "1"
+      shot:
+        description: "Shot id (s01..s12)"
+        required: true
+        default: "s01"
+      frames:
+        description: "Frames to time (>=3; 8 recommended)"
+        required: true
+        default: "8"
+      shards:
+        description: "Shards to use for the projection"
+        required: true
+        default: "24"
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner hardware
+        run: |
+          mkdir -p output
+          lscpu | tee output/hardware.txt
+          echo "---" | tee -a output/hardware.txt
+          nproc | tee -a output/hardware.txt
+          free -h | tee -a output/hardware.txt
+          df -h . | tee -a output/hardware.txt
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Run timed benchmark
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- \
+            --episode "${{ inputs.episode }}" --shot "${{ inputs.shot }}" \
+            --benchmark "${{ inputs.frames }}" --preset "${{ inputs.preset }}" \
+            --out output/benchmark
+
+      - name: Project series timings from measured frames
+        run: |
+          python3 - <<'EOF'
+          import json, math, datetime, subprocess
+          b = json.load(open("output/benchmark/benchmark.json"))
+          mean = b["mean_seconds"]
+          shards = int("${{ inputs.shards }}")
+          total_frames = 14400
+          per_ep = 1800
+          per_job_ep = per_ep / shards * mean
+          wall_ep = per_job_ep
+          wall_series = math.ceil(8 / max(1, (24 // max(1, shards)))) * wall_ep if shards >= 8 else wall_ep * 8
+          b["projection"] = {
+            "measured_mean_seconds_per_frame": mean,
+            "shards": shards,
+            "per_episode_wall_minutes": round(per_job_ep / 60, 1),
+            "all_8_episodes_wall_hours_if_parallel_shards":
+                round((per_ep * 8 / shards * mean) / 3600, 2),
+            "total_frame_count": total_frames,
+            "note": "Projection only; actual schedule depends on runner allocation. "
+                    "Each job must stay under the 6 h GitHub limit.",
+          }
+          b["runner"] = subprocess.check_output(["lscpu"]).decode().splitlines()[:8]
+          json.dump(b, open("output/benchmark/benchmark_projected.json", "w"), indent=2)
+          print(json.dumps(b["projection"], indent=2))
+          EOF
+
+      - name: Upload benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ inputs.preset }}-${{ github.run_number }}
+          path: |
+            output/benchmark/*
+            output/hardware.txt
+          retention-days: 30

@@ -1,0 +1,253 @@
+name: Episode render
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode number (1-8)"
+        required: true
+        default: "1"
+      preset:
+        description: "Quality preset"
+        required: true
+        type: choice
+        default: final
+        options: [preview, draft, standard, final]
+      shards:
+        description: "Parallel render shards (8-32)"
+        required: true
+        default: "24"
+      save_blend:
+        description: "Export per-shot .blend files"
+        required: false
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      episode:
+        required: true
+        type: string
+      preset:
+        required: true
+        type: string
+      shards:
+        required: true
+        type: string
+      save_blend:
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: episode-${{ inputs.episode }}-${{ inputs.preset }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.5.17"
+  PYTHONUNBUFFERED: "1"
+  EP: ${{ inputs.episode }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build shard plan
+        id: plan
+        run: |
+          python scripts/render.py --episode "$EP" --plan "${{ inputs.shards }}" \
+            --preset "${{ inputs.preset }}" --plan-out "output/ep$EP/plan.json" \
+            --matrix-out "output/ep$EP/matrix.json"
+          {
+            echo "matrix<<EOF_MATRIX"
+            cat "output/ep$EP/matrix.json"
+            echo "EOF_MATRIX"
+          } >> "$GITHUB_OUTPUT"
+      - name: Upload plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-ep${{ inputs.episode }}-${{ github.run_number }}
+          path: output/ep${{ inputs.episode }}/plan.json
+          retention-days: 14
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 28
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Install ffmpeg + fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python3 -m pip install --quiet numpy
+          fc-cache -f >/dev/null 2>&1 || true
+
+      - name: Contract tests
+        run: |
+          python3 -m pip install --quiet pytest
+          python3 -m pytest -q tests
+
+      - name: Render ${{ matrix.name }} (frames ${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/render.py -- \
+            --episode "$EP" --preset "${{ inputs.preset }}" \
+            --num-shards "${{ inputs.shards }}" --shard-index "${{ matrix.index }}" \
+            --out "output/ep$EP/frames" --segments "output/ep$EP/segments" --resume
+
+      - name: Verify shard
+        run: |
+          n=$(ls "output/ep$EP/frames"/f_*.png 2>/dev/null | wc -l)
+          echo "Rendered $n frames (expected $(( ${{ matrix.end }} - ${{ matrix.start }} )))"
+          test "$n" -eq $(( ${{ matrix.end }} - ${{ matrix.start }} ))
+          test -f "output/ep$EP/segments/seg_$(printf '%05d' ${{ matrix.start }})-$(printf '%05d' ${{ matrix.end }}).mp4"
+
+      - name: Upload segment
+        uses: actions/upload-artifact@v4
+        with:
+          name: segments-ep${{ inputs.episode }}-${{ github.run_number }}-${{ matrix.name }}
+          path: output/ep${{ inputs.episode }}/segments/seg_*.mp4
+          compression-level: 0
+          retention-days: 14
+
+      - name: Upload shot metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: metas-ep${{ inputs.episode }}-${{ github.run_number }}-${{ matrix.name }}
+          path: output/ep${{ inputs.episode }}/frames/meta_ep*.json
+          retention-days: 14
+
+  finalize:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg, fonts, python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python3 -m pip install --quiet numpy
+          fc-cache -f >/dev/null 2>&1 || true
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -E " ass " | head -1
+
+      - name: Rebuild narration WAVs from committed MP3s (offline, deterministic)
+        run: python3 scripts/make_narration.py --episodes "$EP" --offline
+
+      - name: Build original score / SFX / mix
+        run: python3 scripts/make_audio.py --episodes "$EP" --stems
+
+      - name: Build captions
+        run: python3 scripts/make_captions.py --episodes "$EP"
+
+      - name: Download segments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: segments-ep${{ inputs.episode }}-${{ github.run_number }}-*
+          path: output/ep${{ inputs.episode }}/segments
+          merge-multiple: true
+
+      - name: Download shot metadata
+        uses: actions/download-artifact@v4
+        with:
+          pattern: metas-ep${{ inputs.episode }}-${{ github.run_number }}-*
+          path: output/ep${{ inputs.episode }}/meta
+          merge-multiple: true
+
+      - name: Finalize (concat + loudnorm + burn captions + QC)
+        run: |
+          mkdir -p output/final
+          python3 scripts/finalize.py --episode "$EP" \
+            --segments "output/ep$EP/segments" \
+            --meta "output/ep$EP/meta" \
+            --out "output/final/children_317am_ep$(printf '%02d' $EP).mp4" \
+            --report "output/final/report_ep$(printf '%02d' $EP).json"
+
+      - name: Write delivery checksums
+        run: |
+          cd output/final
+          sha256sum children_317am_ep*.mp4 | tee SHA256SUMS.txt
+          ls -lh
+
+      - name: Upload episode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ inputs.episode }}-${{ inputs.preset }}-${{ github.run_number }}
+          path: |
+            output/final/children_317am_ep*.mp4
+            output/final/report_ep*.json
+            output/final/sheets/*.jpg
+            output/final/SHA256SUMS.txt
+            captions/ep*.ass
+            captions/ep*.srt
+            audio/ep*_mix.wav
+          retention-days: 30
+
+  blend:
+    needs: plan
+    if: ${{ inputs.save_blend }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: |
+            .blender-cache
+            .blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64-v2
+
+      - name: Install Blender
+        env:
+          BLENDER_CACHE_DIR: ${{ github.workspace }}/.blender-cache
+          BLENDER_HOME: ${{ github.workspace }}/.blender
+        run: bash .github/scripts/install_blender.sh
+
+      - name: Export .blend files
+        run: |
+          "$BLENDER_BIN" -b --python-exit-code 1 --python scripts/export_blend.py -- \
+            --episode "$EP" --preset "${{ inputs.preset }}" --out "output/blends/ep$EP"
+          cd "output/blends/ep$EP"
+          zip -q -9 "../ep$(printf '%02d' $EP)_blends.zip" *.blend *.meta.json README.txt
+          ls -lh "../ep$(printf '%02d' $EP)_blends.zip"
+
+      - name: Upload .blend package
+        uses: actions/upload-artifact@v4
+        with:
+          name: blends-ep${{ inputs.episode }}-${{ github.run_number }}
+          path: output/blends/ep*.zip
+          retention-days: 30
