@@ -165,12 +165,8 @@ def set_output(scene, out_dir: Path):
 # shot lifecycle
 # ---------------------------------------------------------------------------
 def _new_scene():
-    import bpy
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    scene = bpy.context.scene
     import draw
-    draw.reset_scene()
-    return scene
+    return draw.reset_scene()
 
 
 def open_shot(ep_num, shot, preset):
