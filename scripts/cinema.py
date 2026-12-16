@@ -288,6 +288,66 @@ class CameraRig:
         return pos, aim, lens, fstop, focus
 
     # ------------------------------------------------------------------
+    # Geometry the camera is allowed to pass through / see through.  2D cast
+    # planes, rain, fog, glass, windows, mirrors and floor coverings must
+    # never pull the camera.
+    _SKIP_OCCL = ("mira_", "noor_", "sami_", "lily_", "ghost", "rain", "fog",
+                  "dust", "splash", "lightning", "shadow", "glass", "water",
+                  "win", "stain", "mirror", "rug", "runner", "curtain", "photo",
+                  "drop")
+
+    def _blocked_distance(self, pos, aim):
+        """Distance from aim to the first solid set piece before ``pos``."""
+        d = pos - aim
+        dist = d.length
+        if dist < 1e-4:
+            return None
+        try:
+            deps = bpy.context.evaluated_depsgraph_get()
+        except Exception:
+            return None
+        direction = d / dist
+        origin = aim + direction * 0.04
+        travel = 0.0
+        for _ in range(10):
+            remaining = dist - travel
+            if remaining < 0.08:
+                return None
+            try:
+                hit, loc, _nor, _idx, obj, _mat = self.scene.ray_cast(
+                    deps, origin, direction, distance=remaining)
+            except Exception:
+                return None
+            if not hit or obj is None:
+                return None
+            nm = (obj.name or "").lower()
+            if any(tok in nm for tok in self._SKIP_OCCL):
+                step = (loc - origin).length + 0.03
+                origin = loc + direction * 0.03
+                travel += step
+                continue
+            return (loc - aim).length
+        return None
+
+    def _avoid_occlusion(self, pos, aim):
+        """Never let a wall, shelf or stair slab sit between lens and subject.
+
+        Cameras are authored as offsets from a mark; when a set piece blocks
+        that offset the rig slides forward along the aim ray until the lens
+        sits just in front of the obstruction, keeping the intended framing.
+        """
+        if self.opts.get("noclip"):
+            return pos
+        hit_d = self._blocked_distance(pos, aim)
+        if hit_d is None:
+            return pos
+        full = (pos - aim).length
+        if hit_d < 0.60 or hit_d > full - 0.10:
+            return pos
+        direction = (pos - aim) / full
+        return aim + direction * max(0.62, hit_d - 0.24)
+
+    # ------------------------------------------------------------------
     def _track_cast_heads(self):
         """Aim at the real animated eye-line of the cast on the target mark.
 
@@ -323,6 +383,7 @@ class CameraRig:
         if self.dynamic_aim:
             self._track_cast_heads()
         pos, aim, lens, fstop, focus = self._params(u)
+        pos = self._avoid_occlusion(pos, aim)
         cam = self._cam
         cam.location = pos
         direction = aim - pos

@@ -637,10 +637,10 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
         p["leg_r"] = 58.0
         p["knee_l"] = -52.0
         p["knee_r"] = -48.0
-        p["arm_l"] = 26.0
-        p["arm_r"] = 26.0
-        p["elbow_l"] = 18.0
-        p["elbow_r"] = 18.0
+        p["arm_l"] = 7.0
+        p["arm_r"] = 7.0
+        p["elbow_l"] = 24.0
+        p["elbow_r"] = 24.0
         if clip == "wake":
             p["lean"] = -3.0
             p["arm_l"] = 10.0 + 4.0 * _sway(t, 2.0)

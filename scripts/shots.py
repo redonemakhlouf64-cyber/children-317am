@@ -35,8 +35,20 @@ LEVEL_BY_MOOD = {
     "amber": "amber", "dawn": "dawn",
 }
 
-EXPOSURE = {"night": 1.05, "dark": 1.15, "sick": 0.95, "void": 1.05,
-            "amber": 0.75, "dawn": 0.25}
+EXPOSURE = {"night": 1.25, "dark": 1.35, "sick": 1.35, "void": 1.20,
+            "amber": 0.90, "dawn": 0.30}
+
+# Practical-light multipliers and soft front fill per set.  The first smoke
+# pass showed the basement, foyer, bedrooms and garden falling to black; the
+# sets keep their practical sources but every fixture gets more output and a
+# cool bounce in front of camera so blacks hold detail.
+LIGHT_BOOST = {"foyer": 2.2, "hallway": 1.25, "stairs": 1.6,
+               "bedroom_noor": 2.4, "bedroom_sami": 2.4, "kitchen": 1.2,
+               "attic": 1.8, "basement": 3.2, "void_hall": 2.0,
+               "living": 1.6, "ext_house": 1.8, "garden": 1.9}
+FRONT_FILL = {"foyer": 170, "hallway": 80, "stairs": 110, "bedroom_noor": 85,
+              "bedroom_sami": 85, "kitchen": 55, "attic": 110, "basement": 170,
+              "void_hall": 80, "living": 70, "garden": 170}
 
 GRADE_LOOK = {
     "dread": ("AgX", "AgX - Medium High Contrast"),
@@ -154,6 +166,29 @@ def build(ep_num, shot, scene):
     sets.reset()
     env = sets.build(env_key, scene, mood)
     env["mood"] = mood
+
+    # ---- lighting lift ------------------------------------------------
+    boost = LIGHT_BOOST.get(env_key, 1.4)
+    for lo in list(env.get("lights", [])):
+        try:
+            lo.data.energy *= boost
+        except Exception:
+            pass
+    try:
+        bg = scene.world.node_tree.nodes.get("Background")
+        if bg:
+            bg.inputs[1].default_value = max(
+                bg.inputs[1].default_value * 1.9, 0.30 if mood != "void" else 0.20)
+    except Exception:
+        pass
+    fill = FRONT_FILL.get(env_key, 0)
+    if fill:
+        cam_eye = env.get("camera", (0.0, -3.0, 1.6))
+        centre = env.get("marks", {}).get("center", (0.0, 1.0))
+        fpos = (cam_eye[0] + (centre[0] - cam_eye[0]) * 0.45,
+                cam_eye[1] + (centre[1] - cam_eye[1]) * 0.45, 2.35)
+        sets.light_area("front_fill", fpos, (centre[0], centre[1], 1.15),
+                        fill, "#B4C4DC", size=4.0)
 
     # ---- cast ----
     cast_specs = _layout(shot.get("cast", []), env, shot)

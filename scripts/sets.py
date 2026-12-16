@@ -961,8 +961,8 @@ def kitchen(scene, mood="dawn"):
         mat("fridgeseam", "#6E6A60", rough=0.4), bevel=0)
     # table and chairs
     table("kit_table", 0, 1.4, w=1.9, d=1.0, h=0.76, top="#5A4632")
-    for i, (x, y) in enumerate([(-0.85, 1.4), (0.85, 1.4), (0, 2.1), (0, 0.7)]):
-        chair(f"kchair{i}", x, y, rot_z=math.radians(0 if i < 2 else 90))
+    for i, (x, y) in enumerate([(-1.0, 1.45), (1.0, 1.45), (0, 2.2)]):
+        chair(f"kchair{i}", x, y, rot_z=math.radians(0 if i < 2 else 180))
     # clock
     clock_face("kit_clock", 0, 3.42, 2.2, r=0.2)
     # window over the sink
@@ -984,7 +984,7 @@ def kitchen(scene, mood="dawn"):
     cylinder("bowl", (0.4, 1.75, 0.84), 0.17, 0.10,
              mat("bowl", "#5A6A62", rough=0.5), verts=20)
     return {
-        "marks": {"table": (0.0, 1.2), "counter": (-2.0, 1.9),
+        "marks": {"table": (0.0, 0.66), "counter": (-2.0, 1.9),
                   "backdoor": (-2.6, -0.4), "doorway": (2.6, -1.5),
                   "fridge": (2.3, 1.7), "sink": (-2.0, 1.9)},
         "camera": (1.8, -4.0, 1.75), "target": (0.0, 1.6, 1.1),
