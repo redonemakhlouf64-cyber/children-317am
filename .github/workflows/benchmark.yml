@@ -85,18 +85,18 @@ jobs:
           shards = int("${{ inputs.shards }}")
           total_frames = 14400
           per_ep = 1800
-          per_job_ep = per_ep / shards * mean
-          wall_ep = per_job_ep
-          wall_series = math.ceil(8 / max(1, (24 // max(1, shards)))) * wall_ep if shards >= 8 else wall_ep * 8
+          wall_ep_h = per_ep / shards * mean / 3600
           b["projection"] = {
             "measured_mean_seconds_per_frame": mean,
-            "shards": shards,
-            "per_episode_wall_minutes": round(per_job_ep / 60, 1),
-            "all_8_episodes_wall_hours_if_parallel_shards":
-                round((per_ep * 8 / shards * mean) / 3600, 2),
+            "shards_per_episode": shards,
+            "frames_per_shard": per_ep // shards,
+            "per_episode_wall_hours": round(wall_ep_h, 2),
+            "series_cpu_hours": round(total_frames * mean / 3600, 1),
+            "series_wall_hours_if_all_8_episodes_render_in_parallel":
+                round(wall_ep_h, 2),
             "total_frame_count": total_frames,
-            "note": "Projection only; actual schedule depends on runner allocation. "
-                    "Each job must stay under the 6 h GitHub limit.",
+            "note": "Projection only; actual schedule depends on concurrent runner "
+                    "allocation. Each shard must stay under the 6 h job limit.",
           }
           b["runner"] = subprocess.check_output(["lscpu"]).decode().splitlines()[:8]
           json.dump(b, open("output/benchmark/benchmark_projected.json", "w"), indent=2)

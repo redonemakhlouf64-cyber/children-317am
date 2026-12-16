@@ -10,7 +10,9 @@ Status: **pipeline built; episode renders pending/complete as recorded below.**
 
 ## Measured render benchmark
 
-No benchmark artifact yet. Run the **Render benchmark** workflow; this section is intentionally not filled with invented numbers.
+- Mean: 145.851 s/frame (143.683-147.826 s) on the runner
+- Preset: final at [1080, 1920], 32 spp
+- Projection, 24 shards/episode (75 frames/job): 3.04 h per episode; 583.4 CPU-hours for the series; 3.04 h if all eight render concurrently.
 
 ## QC
 

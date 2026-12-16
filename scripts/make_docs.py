@@ -170,10 +170,12 @@ def report() -> str:
                 f"({bench.get('min')}-{bench.get('max')} s) on the runner",
                 f"- Preset: {bench.get('preset')} at {bench.get('resolution')}, "
                 f"{bench.get('samples')} spp",
-                f"- Projection, {proj.get('shards')} shards: "
-                f"{proj.get('per_episode_wall_minutes')} min/episode; "
-                f"all 8 in ~{proj.get('all_8_episodes_wall_hours_if_parallel_shards')} h "
-                f"of shard wall time.",
+                f"- Projection, {proj.get('shards_per_episode')} shards/episode "
+                f"({proj.get('frames_per_shard')} frames/job): "
+                f"{proj.get('per_episode_wall_hours')} h per episode; "
+                f"{proj.get('series_cpu_hours')} CPU-hours for the series; "
+                f"{proj.get('series_wall_hours_if_all_8_episodes_render_in_parallel')} h "
+                f"if all eight render concurrently.",
                 ""]
     else:
         out += ["## Measured render benchmark", "",
