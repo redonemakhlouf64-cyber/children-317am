@@ -902,7 +902,7 @@ def _bedroom(scene, mood, shell, accent_light="#FFD2A0", glass_bars=False,
     poster(f"{shell}_poster", -w / 2 + 0.07, 1.2, 1.9, 0.5, 0.7,
            math.radians(90), "#3B4A56")
     lamp_ceiling(f"{shell}_lamp", 0, 1.0, 2.35, energy=0, color=accent_light)
-    light_point(f"{shell}_prac", 0.9, 0.9, 1.25, 14, accent_light, 0.08)
+    light_point(f"{shell}_prac", (0.9, 0.9, 1.25), 14, accent_light, 0.08)
     box(f"{shell}_lampbody", (1.75, 0.65, 0.62), (0.14, 0.14, 0.24),
         mat_emit(f"{shell}_lampe", accent_light, 3.0), bevel=0.02)
     clock_face(f"{shell}_clock", -0.05, 3.16, 2.1, r=0.13)
