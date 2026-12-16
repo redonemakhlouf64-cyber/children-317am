@@ -42,11 +42,11 @@ EXPOSURE = {"night": 1.25, "dark": 1.35, "sick": 1.35, "void": 1.20,
 # pass showed the basement, foyer, bedrooms and garden falling to black; the
 # sets keep their practical sources but every fixture gets more output and a
 # cool bounce in front of camera so blacks hold detail.
-LIGHT_BOOST = {"foyer": 2.2, "hallway": 1.25, "stairs": 1.6,
+LIGHT_BOOST = {"foyer": 2.2, "hallway": 1.45, "stairs": 1.6,
                "bedroom_noor": 2.4, "bedroom_sami": 2.4, "kitchen": 1.2,
                "attic": 1.8, "basement": 3.2, "void_hall": 2.0,
                "living": 1.6, "ext_house": 1.8, "garden": 1.9}
-FRONT_FILL = {"foyer": 170, "hallway": 80, "stairs": 110, "bedroom_noor": 85,
+FRONT_FILL = {"foyer": 170, "hallway": 110, "stairs": 110, "bedroom_noor": 85,
               "bedroom_sami": 85, "kitchen": 55, "attic": 110, "basement": 170,
               "void_hall": 80, "living": 70, "garden": 170}
 
@@ -201,6 +201,13 @@ def build(ep_num, shot, scene):
         ch["action"] = cs["action"]
         ch["who_key"] = cs["who"]
         ch["path"] = _path(cs, shot)
+        # Tag every 2D cut-out piece (and the soft contact shadow) so the
+        # camera-collision ray never mistakes a standee for a set wall.
+        try:
+            for ob in [ch["root"]] + list(ch["root"].children_recursive) + [ch["shadow"]]:
+                ob["cast2d"] = 1
+        except Exception:
+            pass
         cast.append(ch)
 
     cast_info = [{"who": c["who"], "pos": (c["root"].location.x,

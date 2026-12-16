@@ -291,10 +291,9 @@ class CameraRig:
     # Geometry the camera is allowed to pass through / see through.  2D cast
     # planes, rain, fog, glass, windows, mirrors and floor coverings must
     # never pull the camera.
-    _SKIP_OCCL = ("mira_", "noor_", "sami_", "lily_", "ghost", "rain", "fog",
-                  "dust", "splash", "lightning", "shadow", "glass", "water",
-                  "win", "stain", "mirror", "rug", "runner", "curtain", "photo",
-                  "drop")
+    _SKIP_OCCL = ("ghost", "rain", "fog", "dust", "splash", "lightning",
+                  "shadow", "glass", "water", "win", "stain", "mirror", "rug",
+                  "runner", "curtain", "photo", "drop", "contact")
 
     def _blocked_distance(self, pos, aim):
         """Distance from aim to the first solid set piece before ``pos``."""
@@ -320,6 +319,11 @@ class CameraRig:
                 return None
             if not hit or obj is None:
                 return None
+            if obj.get("cast2d") or obj.get("fx_only"):
+                step = (loc - origin).length + 0.03
+                origin = loc + direction * 0.03
+                travel += step
+                continue
             nm = (obj.name or "").lower()
             if any(tok in nm for tok in self._SKIP_OCCL):
                 step = (loc - origin).length + 0.03
@@ -342,10 +346,13 @@ class CameraRig:
         if hit_d is None:
             return pos
         full = (pos - aim).length
-        if hit_d < 0.60 or hit_d > full - 0.10:
+        # Obstructions nearer than ~1 m to the subject are furniture or cast
+        # pieces around the mark, never a wall behind the camera: leave those
+        # shots alone instead of collapsing the lens onto the subject.
+        if hit_d < 1.05 or hit_d > full - 0.10 or full < 1.6:
             return pos
         direction = (pos - aim) / full
-        return aim + direction * max(0.62, hit_d - 0.24)
+        return aim + direction * max(1.05, hit_d - 0.24)
 
     # ------------------------------------------------------------------
     def _track_cast_heads(self):
