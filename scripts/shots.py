@@ -35,8 +35,8 @@ LEVEL_BY_MOOD = {
     "amber": "amber", "dawn": "dawn",
 }
 
-EXPOSURE = {"night": 0.35, "dark": 0.5, "sick": 0.3, "void": 0.45,
-            "amber": 0.15, "dawn": 0.05}
+EXPOSURE = {"night": 1.05, "dark": 1.15, "sick": 0.95, "void": 1.05,
+            "amber": 0.75, "dawn": 0.25}
 
 GRADE_LOOK = {
     "dread": ("AgX", "AgX - Medium High Contrast"),

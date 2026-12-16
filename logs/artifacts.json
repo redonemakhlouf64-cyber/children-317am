@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 16993839282,
+      "node_id": "MDg6QXJ0aWZhY3QxNjk5MzgzOTI4Mg==",
+      "name": "smoke-6",
+      "size_in_bytes": 31042601,
+      "url": "https://api.github.com/repos/redonemakhlouf64-cyber/children-317am/actions/artifacts/16993839282",
+      "archive_download_url": "https://api.github.com/repos/redonemakhlouf64-cyber/children-317am/actions/artifacts/16993839282/zip",
+      "expired": false,
+      "digest": "sha256:a5074098d62c1a20f8bba49e810c85ab775161a3f55d89851a1b5e08d6130d4e",
+      "created_at": "2026-12-16T11:39:55Z",
+      "updated_at": "2026-12-16T11:39:55Z",
+      "expires_at": "2026-12-30T11:39:53Z",
+      "workflow_run": {
+        "id": 49786352691,
+        "repository_id": 1498999352,
+        "head_repository_id": 1498999352,
+        "head_branch": "master",
+        "head_sha": "1a6c1df62934396f6ef0bb95d748de4e1ea7af76"
+      }
+    }
+  ]
+}

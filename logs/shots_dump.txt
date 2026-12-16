@@ -1,0 +1,105 @@
+
+=== EP1 The Knock at 3:17 AM grade=dread
+s01  5.0s ext_house     establish t=porch       cast=[] opts={} | house_in_rain: Rain-soaked establishing shot, one lit window upstairs. Slow push.
+s02  4.5s foyer         close     t=door        cast=[] opts={} | the_knock: Extreme close-up on the front door as three knocks land.
+s03  5.0s bedroom_noor  medium    t=bed         cast=[noor@bed:wake] opts={} | noor_wakes: Noor sits up; rain crawls down the window behind her.
+s04  6.0s hallway       track     t=center      cast=[mira@center:walk] opts={} | corridor_walk: Lateral track with Mira; hallway lights stutter.
+s05  7.0s foyer         ots       t=door        cast=[mira@center:open] opts={} | empty_door: Over Mira's shoulder: the door swings onto empty rain.
+s06  5.5s ext_house     low       t=porch       cast=[] opts={} | wet_footsteps: Low angle on the step: child-sized prints cross the threshold.
+s07  7.0s foyer         high      t=center      cast=[mira@center:look] opts={} | prints_stop: High angle: wet prints end at Mira's feet.
+s08  6.0s stairs        low       t=top         cast=[sami@top:look mira@foot:look] opts={} | sami_on_stairs: Low angle up the staircase; Sami framed by the landing light.
+s09  5.5s hallway       ecu       t=mirror      cast=[] opts={} | clock_317: Extreme close-up of the hallway clock; the second hand dies.
+s10  4.5s ext_house     pull      t=window_up   cast=[] opts={} | window_figure: Pull back from the upstairs window - a small silhouette.
+s11  4.0s ext_house     ecu       t=window_up   cast=[] opts={} | her_face: Extreme close-up: Lily's face at the glass. Hard cut to black.
+
+=== EP2 Someone Is Upstairs grade=cold
+s01  5.0s bedroom_sami  medium    t=bed         cast=[sami@bed:wake] opts={} | ceiling_steps: Sami freezes as dust falls from the ceiling.
+s02  5.5s hallway       follow    t=center      cast=[sami@center:walk] opts={} | torch_corridor: Follow shot behind Sami, torch beam sweeping the walls.
+s03  5.5s stairs        low       t=mid         cast=[sami@mid:climb] opts={} | stairs_bulb: Low angle; the bulb dies and returns with Sami halfway up.
+s04  5.0s attic         low       t=hatch       cast=[sami@hatch:peek] opts={} | open_hatch: Hatch light cuts the dark; dust hangs in the beam.
+s05  5.5s attic         establish t=center      cast=[sami@center:walk] opts={} | attic_reveal: Wide attic: a small chair, a plate, a dry bed of newspapers.
+s06  6.0s attic         close     t=chair       cast=[sami@chair:kneel] opts={} | the_drawing: Close-up: crayon drawing of two parents and THREE children.
+s07  5.0s attic         ots       t=center      cast=[sami@center:freeze lily@boxes:idle] opts={} | behind_him: Over Sami's shoulder: Lily stands between the boxes.
+s08  6.0s attic         handheld  t=hatch       cast=[sami@center:run] opts={} | attic_run: Handheld chase to the hatch; it slams.
+s09  5.0s bedroom_noor  close     t=bed         cast=[noor@bed:sit sami@floor:idle] opts={} | cold_hands: Noor takes his hand; frost creeps across the blanket.
+s10  6.0s kitchen       high      t=table       cast=[mira@table:sit sami@table:sit] opts={} | no_upstairs: High angle breakfast table; Sami's chair faces a blank wall.
+s11  5.5s hallway       pull      t=stairs      cast=[sami@center:look] opts={} | no_stairs: Pull back: the staircase is gone, wallpaper unbroken.
+
+=== EP3 The Third Child grade=sick
+s01  5.5s kitchen       high      t=table       cast=[] opts={} | five_places: High angle: five plates, five chairs, morning light.
+s02  6.0s kitchen       medium    t=table       cast=[mira@counter:idle noor@table:sit sami@table:sit lily@table:sit] opts={} | three_children: Mira counts the children; the third one answers.
+s03  5.5s kitchen       ecu       t=table       cast=[lily@table:sit] opts={} | third_plate: Extreme close-up: Lily's plate holds wet black earth.
+s04  5.0s hallway       close     t=mirror      cast=[mira@center:idle] opts={} | phone_call: Close-up, phone to ear; the mirror behind her holds three reflections.
+s05  5.5s living        medium    t=sofa        cast=[mira@sofa:kneel] opts={} | three_in_every_photo: Photo album: three children in every frame, one face wet.
+s06  6.0s bedroom_noor  medium    t=bed         cast=[noor@bed:sit] opts={} | lily_has_my_room: Two beds; the second is neatly made and wet.
+s07  5.5s bedroom_noor  low       t=floor       cast=[lily@floor:sit noor@bed:hide] opts={} | always_been_here: Low angle from the floor: Lily looks straight into the lens.
+s08  5.0s foyer         close     t=center      cast=[mira@center:count] opts={} | counting_fingers: Close-up on Mira's hands, counting and recounting.
+s09  5.5s kitchen       ecu       t=table       cast=[] opts={} | earth_on_the_fork: ECU: a fork lifts dark soil to a smiling mouth.
+s10  5.5s kitchen       ots       t=table       cast=[mira@table:sit lily@table:sit] opts={} | youre_confused: Over Mira's shoulder: Lily's plate is clean, the fork is gone.
+s11  5.0s hallway       ecu       t=mirror      cast=[] opts={} | two_reflections: Mirror ECU: Mira, Noor, Sami - and one extra reflection.
+
+=== EP4 Don't Look Through the Window grade=cold
+s01  5.0s bedroom_noor  close     t=window      cast=[noor@bed:sit] opts={} | rain_on_glass: Close-up: rain hammers the window; Noor's reflection is a beat late.
+s02  6.0s bedroom_noor  pov       t=window      cast=[noor@window:peek] opts={} | she_is_in_the_garden: First-person through the glass: Lily stands in the rain, looking up.
+s03  5.0s garden        low       t=lawn        cast=[lily@lawn:wave] opts={} | lily_waves: Low angle in the garden: Lily waves at the window above.
+s04  5.5s bedroom_noor  close     t=bed         cast=[noor@bed:cower mira@floor:idle] opts={} | mum_shes_outside: Noor pulls the blanket over her head; Mira looks at the window.
+s05  6.0s hallway       track     t=center      cast=[mira@center:walk] opts={} | empty_garden: Tracking with Mira; each flash puts Lily closer to the lens.
+s06  5.5s bedroom_noor  close     t=window      cast=[] opts={} | reflection_hand: Mira wipes the glass; a small handprint blooms from inside.
+s07  5.0s living        ots       t=window      cast=[mira@center:look] opts={} | behind_you: OTS at the window: Lily stands in the reflection, not the garden.
+s08  5.5s garden        establish t=lawn        cast=[] opts={} | she_was_never_outside: Wide garden: no footprints, only a dry circle in the wet grass.
+s09  5.0s bedroom_noor  ecu       t=bed         cast=[noor@bed:hide] opts={} | under_the_blanket: ECU under the blanket; Noor counts to keep the room the same.
+s10  6.0s hallway       handheld  t=mirror      cast=[] opts={} | prints_into_the_wall: Handheld down to the floor: prints climb the wallpaper and stop.
+s11  5.5s foyer         ecu       t=window      cast=[] opts={} | let_me_in: ECU on the foyer window: Lily's face pressed from the inside.
+
+=== EP5 The Voice in the Basement grade=sick
+s01  5.5s basement      establish t=center      cast=[] opts={} | locked_from_outside: Wide basement; the lock is on the corridor side of the door.
+s02  5.5s basement      medium    t=center      cast=[sami@center:walk] opts={} | his_own_voice: Sami answers his own voice; his mouth moves a frame late.
+s03  5.0s basement      close     t=shelf       cast=[sami@shelf:reach] opts={} | tape_recorder: Close-up: tape reels turn; the label reads ALDER 17.
+s04  6.0s basement      ots       t=shelf       cast=[sami@shelf:kneel] opts={} | the_old_conversation: OTS: the tape plays a woman and a girl arguing about the drain.
+s05  5.5s basement      ecu       t=shelf       cast=[] opts={} | the_other_family: ECU: a soaked family photo, three children, faces scratched out.
+s06  6.5s basement      low       t=drain       cast=[sami@drain:kneel] opts={} | the_drain: Low angle at the drain: black water rises against gravity.
+s07  5.0s basement      ecu       t=drain       cast=[] opts={} | hair_in_the_water: ECU: wet hair lifts out of the drain like a hand.
+s08  5.0s stairs        low       t=top         cast=[mira@top:look sami@foot:look] opts={} | get_away_from_it: Low angle: Mira at the basement door, hammering the lock.
+s09  5.5s basement      ots       t=water       cast=[sami@water:look lily@drain:idle] opts={} | reflection_in_water: OTS: Lily stands behind Sami - but only the water sees her.
+s10  5.5s basement      close     t=bulb        cast=[lily@center:idle] opts={} | bulb_dies: Close-up on the bulb; in the dark, two pale eyes hold the frame.
+s11  5.0s basement      ecu       t=shelf       cast=[] opts={} | tape_still_playing: ECU: the tape spins; three knocks come from inside the wall.
+
+=== EP6 The House Has No Exit grade=void
+s01  5.0s foyer         handheld  t=center      cast=[mira@center:run noor@door:idle] opts={} | were_leaving: Handheld: Mira drags coats off hooks, keys shaking.
+s02  5.5s foyer         ots       t=door        cast=[mira@door:open] opts={} | door_loop: The front door opens onto the same foyer, seen from behind.
+s03  6.0s void_hall     track     t=center      cast=[mira@center:run noor@center:run] opts={} | corridor_loop: Tracking at a run: the same door, the same mirror, the same three metres.
+s04  5.0s void_hall     low       t=door_left   cast=[mira@door_left:open] opts={} | every_room_same: Low angle: behind the door, the hallway continues without a seam.
+s05  5.5s kitchen       high      t=table       cast=[] opts={} | all_clocks_317: High angle: every clock in the kitchen, oven, microwave, watch: 3:17.
+s06  5.0s hallway       close     t=mirror      cast=[noor@center:look] opts={} | upstairs_door: Close-up on Noor; behind her the staircase has returned, upside down.
+s07  6.0s stairs        pov       t=top         cast=[mira@mid:climb] opts={} | endless_stairs: First-person climb; the landing never gets closer.
+s08  5.5s foyer         medium    t=window      cast=[mira@window:reach] opts={} | window_outside_inside: Mira opens the window: the same room, from the other side.
+s09  5.0s void_hall     low       t=center      cast=[mira@center:cry] opts={} | what_do_you_want: Low angle: Mira screams at the wallpaper. It breathes.
+s10  5.5s void_hall     ots       t=end         cast=[lily@end:idle] opts={} | stop_pretending: OTS: Lily at the far end of an impossible corridor.
+s11  6.0s foyer         pull      t=center      cast=[mira@center:kneel noor@center:sit sami@center:sit] opts={} | no_out: Slow pull-back: the family small in a foyer that is now enormous.
+
+=== EP7 They Know Your Name grade=amber
+s01  5.5s kitchen       high      t=table       cast=[noor@table:sit sami@table:sit lily@table:sit] opts={} | they_say_mira: High angle: three children chant without moving their mouths.
+s02  5.0s hallway       close     t=center      cast=[mira@center:look] opts={} | how_do_you_know: Close-up: Mira's face; the wallpaper behind her has ears.
+s03  5.5s bedroom_noor  medium    t=bed         cast=[noor@bed:sit] opts={} | another_little_girl: Noor hugs her knees; the second bed is made and dry.
+s04  5.5s bedroom_sami  close     t=desk        cast=[sami@desk:idle] opts={} | she_says_you_left_her: Sami draws the same family portrait, over and over.
+s05  6.0s attic         close     t=boxes       cast=[mira@boxes:kneel] opts={} | birth_certificate: Close-up: a birth certificate, a hospital bracelet, a tiny sock.
+s06  5.0s attic         ecu       t=center      cast=[mira@center:cry] opts={} | i_lost_you: ECU: Mira's hands around a photograph, tears on the glass.
+s07  5.5s attic         ots       t=center      cast=[lily@boxes:idle mira@center:kneel] opts={} | you_locked_the_door: OTS: Lily behind Mira, hair dripping on the attic floor.
+s08  5.0s foyer         medium    t=door        cast=[] opts={} | knocking_inside: The sound comes from inside the walls, not the door.
+s09  5.5s hallway       low       t=center      cast=[noor@center:idle sami@center:idle lily@center:idle] opts={} | say_her_name: Low angle: the three children in a line, holding hands.
+s10  5.0s stairs        close     t=mid         cast=[mira@mid:idle] opts={} | lily: Close-up: Mira says the name. Every light dies on the L.
+s11  6.5s bedroom_noor  ecu       t=bed         cast=[lily@bed:sit] opts={} | now_say_mine: ECU: Lily in Noor's bed, smiling. The other bed is empty.
+
+=== EP8 3:17 AM – The Final Truth grade=dawn
+s01  4.8s ext_house     establish t=street      cast=[] opts={} | every_house_wakes: Wide street: every porch light flickers on at once.
+s02  4.8s foyer         medium    t=door        cast=[mira@center:walk] opts={} | the_knock_inside: Mira presses her ear to the door; the wood knocks back.
+s03  5.5s foyer         ots       t=center      cast=[mira@center:idle lily@door:idle] opts={} | you_were_the_knock: OTS: Lily stands where the door should be.
+s04  4.9s stairs        low       t=mid         cast=[mira@mid:sit] opts={} | the_night_she_died: Low angle on the stairs; the wallpaper becomes a hospital corridor.
+s05  5.8s attic         close     t=boxes       cast=[mira@boxes:kneel lily@boxes:idle] opts={} | the_truth: Close two-shot: Mira and Lily, foreheads touching.
+s06  4.8s attic         ecu       t=center      cast=[mira@center:cry] opts={} | let_me_go: ECU: Mira's hand opens; a small wet hand slips out of it.
+s07  4.4s attic         ots       t=center      cast=[lily@center:idle mira@center:kneel] opts={} | say_goodbye: Lily smiles for the first time. The attic fills with dawn.
+s08  5.6s foyer         medium    t=door        cast=[mira@center:open noor@center:idle sami@center:idle] opts={} | front_door_opens: The door opens onto real daylight for the first time.
+s09  4.7s ext_house     low       t=porch       cast=[mira@porch:idle] opts={} | cant_leave_me_twice: Low angle on the porch: Lily's shadow holds Mira's ankles.
+s10  5.7s ext_house     establish t=porch       cast=[noor@lawn:cry sami@lawn:cry] opts={} | the_door_closes: Wide: the door closes; the two children beat on it in the rain.
+s11  5.0s ext_house     push      t=window_up   cast=[] opts={} | the_next_family: Push-in on the upstairs window: Lily watches the next family arrive.
+s12  4.0s ext_house     ecu       t=window_up   cast=[] opts={} | three_seventeen_again: ECU: Lily smiles; behind the lens, something knocks three times.

@@ -70,9 +70,9 @@ def shade(color: str, level: str = "night", lift: float = 0.0) -> str:
     bright, tint, amount = LEVELS[level]
     c = _mix(color, tint, amount)
     r, g, b = _hex_to_rgb(c)
-    b = min(1.0, bright + lift)
-    return _rgb_to_hex((min(1.0, r * b + 0.012), min(1.0, g * b + 0.014),
-                        min(1.0, b * b + 0.02)))
+    k = min(1.0, bright + lift)
+    return _rgb_to_hex((min(1.0, r * k + 0.012), min(1.0, g * k + 0.014),
+                        min(1.0, b * k + 0.02)))
 
 
 # ---------------------------------------------------------------------------
@@ -410,87 +410,103 @@ def build(who: str, x: float, y: float, scene, level: str = "night",
 
     # ---------------- torso / clothing ----------------
     tw, th = s["torso_w"], s["torso_h"]
-    ty = s["shoulder_y"] - s["hip_y"] - th * 0.5 + 0.02
+    S = s["shoulder_y"] - s["hip_y"]          # shoulder height in torso space
+    ty = S - th * 0.5 + 0.02                   # torso centre in torso space
     with layer(0.12):
         # hips / lower body
         rrect(f"{who}_hips_shape", 0, -0.10, tw * 0.94, 0.30, 0.07,
               bottom, parent=torso)
         if who == "noor":
             # nightdress: flared skirt with a scalloped hem
-            pts = [(-tw * 0.52, th * 0.16)]
+            pts = [(-tw * 0.48, S * 0.98)]
             for i in range(9):
                 x = -tw * 0.72 + i * tw * 0.18
                 pts.append((x, -0.68 + (0.03 if i % 2 else -0.01)))
-            pts += [(tw * 0.52, th * 0.16)]
-            poly(f"{who}_dress", pts, top, parent=torso)
+            pts += [(tw * 0.48, S * 0.98)]
+            poly(f"{who}_dress", pts, top, parent=torso, grad=top_dark,
+                 grad_axis="Y")
             for i in range(-2, 3):
                 ellipse(f"{who}_dress_ruffle_{i}", i * tw * 0.22, -0.70, 0.055,
                         0.035, accent, parent=torso, alpha=0.9, seg=18)
-            rrect(f"{who}_dress_stripe", 0, -0.35, tw * 1.02, 0.035, 0.01,
+            rrect(f"{who}_dress_stripe", 0, -0.35, tw * 0.98, 0.035, 0.01,
                   _mix(top, accent, 0.5), parent=torso, alpha=0.9)
+            # peter-pan collar
+            for side in (-1, 1):
+                ellipse(f"{who}_dress_collar_{side}", side * 0.07, S * 0.88,
+                        0.075, 0.045, accent, parent=torso, alpha=0.95, seg=18)
         elif who == "lily":
-            pts = [(-tw * 0.54, th * 0.12)]
+            pts = [(-tw * 0.48, S * 0.98)]
             for i in range(7):
-                x = -tw * 0.74 + i * tw * 0.246
+                x = -tw * 0.74 + i * tw * 0.2467
                 pts.append((x, -0.86 + (0.02 if i % 2 else -0.02)))
-            pts += [(tw * 0.54, th * 0.12)]
-            poly(f"{who}_nightgown", pts, top, parent=torso)
+            pts += [(tw * 0.48, S * 0.98)]
+            poly(f"{who}_nightgown", pts, top, parent=torso, grad=top_dark,
+                 grad_axis="Y")
             for i in range(-2, 3):
                 _stroke(f"{who}_gown_fold_{i}",
-                        [(i * tw * 0.16, -0.05), (i * tw * 0.2, -0.62)],
+                        [(i * tw * 0.16, S * 0.80), (i * tw * 0.20, -0.62)],
                         0.009, top_dark, parent=torso, alpha=0.7)
+            # smocked neckline
+            rrect(f"{who}_gown_yoke", 0, S * 0.86, tw * 0.82, 0.05, 0.02,
+                  accent, parent=torso, alpha=0.75)
         elif who == "sami":
-            rrect(f"{who}_hoodie", 0, ty - s["hip_y"] + 0.10, tw, th * 1.02, 0.10,
+            rrect(f"{who}_hoodie", 0, ty, tw, th * 1.05, 0.10,
                   top, parent=torso, grad=top_dark, grad_axis="Y")
             # hood bunched at the neck
-            rrect(f"{who}_hood", 0, th * 0.52, tw * 0.86, 0.16, 0.07, top_dark,
+            rrect(f"{who}_hood", 0, S * 0.94, tw * 0.88, 0.17, 0.075, top_dark,
                   parent=torso)
             for side in (-1, 1):
                 _stroke(f"{who}_string_{side}",
-                        [(side * 0.055, th * 0.44), (side * 0.07, th * 0.18)],
+                        [(side * 0.055, S * 0.86), (side * 0.07, S * 0.54)],
                         0.012, accent, parent=torso)
-            rrect(f"{who}_pocket", 0, -0.20, tw * 0.5, 0.16, 0.05, top_dark,
-                  parent=torso, alpha=0.8)
+            rrect(f"{who}_pocket", 0, -0.16, tw * 0.52, 0.17, 0.05, top_dark,
+                  parent=torso, alpha=0.85)
+            _stroke(f"{who}_hoodie_hem", [(-tw * 0.46, -0.02),
+                                           (tw * 0.46, -0.02)], 0.018,
+                    top_dark, parent=torso, alpha=0.9)
         else:  # mira
             # open cardigan over a dark top
-            rrect(f"{who}_inner", 0, ty - s["hip_y"] + 0.12, tw * 0.66, th * 1.0,
-                  0.05, bottom, parent=torso)
+            rrect(f"{who}_inner", 0, ty, tw * 0.62, th * 1.0,
+                  0.05, bottom, parent=torso, grad=top_dark, grad_axis="Y")
             for side in (-1, 1):
-                pts = [(side * tw * 0.10, th * 0.62),
-                       (side * tw * 0.52, th * 0.58),
-                       (side * tw * 0.56, -0.42),
-                       (side * tw * 0.20, -0.40)]
+                pts = [(side * tw * 0.08, S * 0.99),
+                       (side * tw * 0.50, S * 0.97),
+                       (side * tw * 0.56, S * 0.62),
+                       (side * tw * 0.54, -0.42),
+                       (side * tw * 0.20, -0.40),
+                       (side * tw * 0.12, S * 0.60)]
                 poly(f"{who}_cardigan_{side}", pts, top, parent=torso,
                      grad=top_dark, grad_axis="Y")
                 _stroke(f"{who}_cardigan_edge_{side}",
-                        [(side * tw * 0.10, th * 0.60),
+                        [(side * tw * 0.08, S * 0.97),
+                         (side * tw * 0.12, S * 0.60),
                          (side * tw * 0.20, -0.38)], 0.010, ink,
-                        parent=torso, alpha=0.5)
+                        parent=torso, alpha=0.55)
             # collar
-            poly(f"{who}_collar", [(-0.10, th * 0.60), (0, th * 0.46),
-                                    (0.10, th * 0.60), (0, th * 0.68)],
-                 accent, parent=torso, alpha=0.9)
+            poly(f"{who}_collar", [(-0.11, S * 0.97), (0, S * 0.80),
+                                    (0.11, S * 0.97), (0, S * 1.02)],
+                 accent, parent=torso, alpha=0.95)
             for i in range(3):
-                circle(f"{who}_button_{i}", tw * 0.085, th * 0.34 - i * 0.17,
-                       0.016, accent, parent=torso, seg=14)
+                circle(f"{who}_button_{i}", tw * 0.085, S * 0.62 - i * 0.19,
+                       0.018, accent, parent=torso, seg=14)
         # shoulders
         for side in (-1, 1):
-            circle(f"{who}_shoulder_{side}", side * tw * 0.40, th * 0.52, 0.10,
+            circle(f"{who}_shoulder_{side}", side * tw * 0.40, S * 0.93, 0.105,
                    top, parent=torso, seg=24)
 
-        # neck
-        rrect(f"{who}_neck", 0, th * 0.58, 0.115, 0.15, 0.03, skin_shade,
-              parent=torso)
-        poly(f"{who}_neck_light", [(-0.05, th * 0.58), (0.02, th * 0.58),
-                                    (0.02, th * 0.66), (-0.05, th * 0.66)],
-             skin, parent=torso, alpha=0.8)
+        # neck (behind the head, bridging shoulder line and jaw)
+        rrect(f"{who}_neck", 0, S + 0.02, 0.12, S + 0.20 - (S - 0.06), 0.03,
+              skin_shade, parent=torso)
+        poly(f"{who}_neck_light", [(-0.05, S * 0.92), (0.015, S * 0.92),
+                                    (0.015, S * 1.12), (-0.05, S * 1.12)],
+             skin, parent=torso, alpha=0.7)
 
         # torso outline
         _stroke(f"{who}_torso_outline", [
-            (-tw * 0.42, th * 0.60), (-tw * 0.50, th * 0.30),
+            (-tw * 0.44, S * 0.92), (-tw * 0.50, S * 0.55),
             (-tw * 0.46, -0.40)], 0.009, ink, parent=torso, alpha=0.5)
         _stroke(f"{who}_torso_outline_r", [
-            (tw * 0.42, th * 0.60), (tw * 0.50, th * 0.30),
+            (tw * 0.44, S * 0.92), (tw * 0.50, S * 0.55),
             (tw * 0.46, -0.40)], 0.009, ink, parent=torso, alpha=0.5)
 
     # ---------------- arms ----------------
@@ -616,7 +632,7 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
         p["bob"] = step * 0.03
         p["lean"] = 6.0
     elif clip in ("sit", "sleep", "wake"):
-        p["hip_drop"] = 0.72
+        p["hip_drop"] = 0.34
         p["leg_l"] = 62.0
         p["leg_r"] = 58.0
         p["knee_l"] = -52.0
@@ -629,7 +645,7 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
             p["lean"] = -3.0
             p["arm_l"] = 10.0 + 4.0 * _sway(t, 2.0)
     elif clip == "kneel":
-        p["hip_drop"] = 0.92
+        p["hip_drop"] = 0.55
         p["leg_l"] = 76.0
         p["leg_r"] = 10.0
         p["knee_l"] = -88.0
@@ -640,7 +656,7 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
         p["elbow_r"] = 40.0
         p["lean"] = 16.0
     elif clip == "cower" or clip == "hide":
-        p["hip_drop"] = 0.58
+        p["hip_drop"] = 0.42
         p["leg_l"] = 58.0
         p["leg_r"] = 54.0
         p["knee_l"] = -62.0

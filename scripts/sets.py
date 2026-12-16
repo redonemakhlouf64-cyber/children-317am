@@ -540,7 +540,9 @@ def lamp_ceiling(name, x, y, z, color="#FFE0B0", energy=55, size=0.28,
                     emit_color="#FFD9A0")
     cylinder(f"{name}_shade", (x, y, z - 0.06), 0.20, 0.20, shade_mat,
              verts=24)
-    return light_point(f"{name}_light", (x, y, z - 0.12), energy, color, 0.1)
+    # The bulb hangs below the rim: a point light inside the closed shade
+    # mesh is completely occluded and renders the room black.
+    return light_point(f"{name}_light", (x, y, z - 0.27), energy, color, 0.16)
 
 
 def candle(name, x, y, z):
@@ -673,7 +675,7 @@ def mood_lights(scene, mood, center=(0, 1.0), room=True):
     if room:
         # a cool ambient bounce so the blacks keep detail
         light_area("amb_fill", (center[0] - 1.5, center[1] - 1.2, 2.6),
-                   center, 22.0, "#7E93B8", size=3.0)
+                   center, 46.0, "#8FA3C4", size=3.2)
     return _LIGHTS
 
 
@@ -740,8 +742,10 @@ def ext_house(scene, mood="night"):
         mat("metal", "#2A2C2B", metal=0.7, rough=0.4), bevel=0.01)
     return {
         "marks": {
-            "porch": (0.4, 1.8), "door": (0.0, 3.15), "lawn": (0.0, -3.4),
-            "window_up": (1.15, 2.7), "path": (-2.2, -1.4), "street": (0.0, -9.0),
+            "porch": (0.4, 1.8, 0.28), "door": (0.0, 3.15, 0.28),
+            "lawn": (0.0, -3.4, 0.0),
+            "window_up": (1.15, 2.85, 4.02), "path": (-2.2, -1.4),
+            "street": (0.0, -9.0),
         },
         "camera": (2.0, -8.5, 1.55), "target": (0.0, 3.3, 2.4),
         "bounds": (-9, 9, -14, 5), "lights": _LIGHTS,
@@ -817,21 +821,21 @@ def hallway(scene, mood="night"):
                 0.32, 0.4, rot_z=math.radians(90),
                 art=("#2E3A40", "#3A2E32", "#333A2E", "#2E2E3A")[i % 4])
     # mirror
-    box("mirror_frame", (2.28, 2.1, 1.6), (0.06, 0.85, 1.5),
+    box("mirror_frame", (1.45, 2.1, 1.55), (0.06, 0.85, 1.5),
         mat("mirrorframe", "#6B5432", rough=0.4, metal=0.5), bevel=0.012)
-    plane("mirror_glass", (2.24, 2.1, 1.6), (0.72, 1.36),
-          mat("mirror", "#20303C", rough=0.04, metal=0.9),
+    plane("mirror_glass", (1.41, 2.1, 1.55), (0.72, 1.36),
+          mat("mirror", "#8FA2B0", rough=0.06, metal=1.0),
           rot=(math.radians(90), 0, math.radians(90)))
     # runner rug + ceiling lights
     plane("hall_runner", (0, 2.0, 0.008), (1.2, 10.5),
           mat("runner", "#3A2A2E", rough=1.0, bump=0.4, noise_scale=35))
     for i, yy in enumerate((-1.0, 2.6, 6.2)):
         lamp_ceiling(f"hall_lamp{i}", 0, yy, 2.45, energy=26, color="#FFD2A0")
-    clock_face("hall_clock", -0.05, 1.35, 2.3, r=0.22)
+    clock_face("hall_clock", 0.0, 7.94, 2.25, r=0.24)
     return {
         "marks": {"center": (0.0, 0.0), "far": (0.0, 6.4), "stairs": (1.7, 4.3),
                   "end": (0.0, 8.2), "mirror": (1.4, 2.1),
-                  "door_left": (-2.2, 3.1)},
+                  "door_left": (-2.2, 3.1), "clock": (0.0, 7.9)},
         "camera": (0.0, -2.2, 1.55), "target": (0.0, 5.0, 1.5),
         "bounds": (-1.5, 1.5, -2.2, 8.0), "lights": _LIGHTS,
     }
@@ -907,7 +911,7 @@ def _bedroom(scene, mood, shell, accent_light="#FFD2A0", glass_bars=False,
         mat_emit(f"{shell}_lampe", accent_light, 3.0), bevel=0.02)
     clock_face(f"{shell}_clock", -0.05, 3.16, 2.1, r=0.13)
     return {
-        "marks": {"bed": (-0.7, 1.9), "window": (1.7, 2.2),
+        "marks": {"bed": (-0.7, 1.9, 0.60), "window": (1.0, 2.6),
                   "door": (0.0, -1.9), "floor": (0.3, 0.2),
                   "closet": (-1.9, 2.2), "desk": (1.7, 0.85)},
         "camera": (0.4, -2.6, 1.55), "target": (0.0, 1.8, 1.4),

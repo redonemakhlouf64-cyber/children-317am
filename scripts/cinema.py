@@ -27,6 +27,23 @@ import config
 
 LENSES = {"wide": 24, "normal": 35, "medium": 50, "long": 85, "macro": 100}
 
+# Default aim height for prop targets (metres above the floor).  Without this
+# every prop shot aimed at a standing person's chest height and missed tables,
+# drains, plates and windows.
+TARGET_Z = {
+    "table": 0.86, "counter": 0.98, "door": 1.20, "backdoor": 1.20,
+    "mirror": 1.55, "window": 1.60, "window_up": 4.95, "porch": 1.00,
+    "lawn": 0.35, "drain": 0.12, "shelf": 1.15, "boxes": 0.95,
+    "hatch": 1.45, "sofa": 0.85, "bulb": 2.35, "desk": 0.85,
+    "floor": 0.45, "center": 1.25, "stairs": 1.60, "top": 3.40,
+    "bed": 0.90, "chair": 0.95, "water": 0.25, "clock": 2.25,
+    "end": 1.50, "far": 1.25, "street": 3.00, "path": 0.8,
+    "gate": 1.2, "tree": 2.2, "hedge": 1.0, "eave": 0.9, "door_left": 1.3,
+    "door_right": 1.3, "tv": 0.9, "closet": 1.0, "sink": 0.95,
+    "fridge": 1.2, "doorway": 1.3, "stairfoot": 1.2, "hallmouth": 1.2,
+    "westwall": 1.3, "window_up": 4.95,
+}
+
 
 def ease(u: float) -> float:
     u = max(0.0, min(1.0, u))
@@ -70,8 +87,14 @@ class CameraRig:
         if aim:
             self.aim = Vector(aim)
         else:
-            self.aim = Vector((self.mark.x, self.mark.y,
-                               self.opts.get("aim_z", self.head_z)))
+            dz = self.opts.get("aim_z")
+            if dz is None:
+                dz = TARGET_Z.get(shot["target"], self.head_z)
+            self.aim = Vector((self.mark.x, self.mark.y, dz))
+        self.explicit_aim = bool(aim)
+        self.dynamic_aim = (not self.explicit_aim and
+                            self.preset not in ("establish", "ots", "follow",
+                                                "pov"))
         self.lens = float(self.opts.get("lens", 50.0))
         self.fstop = float(self.opts.get("fstop", 2.8))
         self.seed = float(sum(ord(ch) for ch in shot["id"])) * 0.37
@@ -122,6 +145,19 @@ class CameraRig:
         height = float(self.opts.get("height", 1.55))
         push = float(self.opts.get("push", 0.9))
 
+        # Explicit camera placement wins over every preset formula.  Used for
+        # side-wall targets (mirrors, windows), POV shots and wide exteriors.
+        if "from" in self.opts:
+            a = Vector(self.opts["from"])
+            b = Vector(self.opts.get("to", self.opts["from"]))
+            pos = a.lerp(b, e)
+            lens = float(self.opts.get("lens", self.lens))
+            fstop = float(self.opts.get("fstop", self.fstop))
+            if self.focus_start:
+                focus = _lerp(self.focus_start, self.focus_end or
+                              (pos - aim).length, e)
+            return pos, aim, lens, fstop, focus
+
         if pres == "establish":
             start = self._mark_offset(back + push, side + 0.8, height + 0.55)
             end = self._mark_offset(back, side + 0.15, height + 0.1)
@@ -132,13 +168,14 @@ class CameraRig:
         elif pres == "medium":
             pos = self._mark_offset(back, side, height)
             lens = self.opts.get("lens", 50)
+            fstop = self.opts.get("fstop", 2.8)
         elif pres == "close":
-            pos = self._mark_offset(back * 0.62, side * 0.5, height + 0.05)
-            lens = self.opts.get("lens", 85)
+            pos = self._mark_offset(back * 0.72, side * 0.5, height + 0.05)
+            lens = self.opts.get("lens", 65)
             fstop = self.opts.get("fstop", 2.2)
         elif pres == "ecu":
-            pos = self._mark_offset(back * 0.36, side * 0.28, height + 0.05)
-            lens = self.opts.get("lens", 100)
+            pos = self._mark_offset(back * 0.50, side * 0.28, height + 0.05)
+            lens = self.opts.get("lens", 85)
             fstop = self.opts.get("fstop", 1.8)
         elif pres == "low":
             pos = Vector((self.mark.x + side, self.mark.y - back, 0.30))
@@ -151,7 +188,9 @@ class CameraRig:
             lens = self.opts.get("lens", 35)
             fstop = self.opts.get("fstop", 4.0)
         elif pres == "ots":
-            # stand behind the first cast member, looking past their shoulder
+            # stand close behind the first cast member, looking past their
+            # shoulder; a wide lens keeps the foreground shoulder in frame
+            # while the target stays readable
             if over is None and self.cast_info:
                 over = self.cast_info[0]["who"]
             base = None
@@ -160,10 +199,10 @@ class CameraRig:
                     base = Vector((ci["pos"][0], ci["pos"][1], 0.0))
             if base is None:
                 base = self.mark
-            pos = Vector((base.x + 0.55, base.y - 1.15, 1.62))
+            pos = Vector((base.x + 0.16, base.y - 0.72, 1.60))
             aim = Vector((self.aim.x, self.aim.y, max(1.0, aim.z * 0.92)))
-            lens = self.opts.get("lens", 45)
-            fstop = self.opts.get("fstop", 2.4)
+            lens = self.opts.get("lens", 28)
+            fstop = self.opts.get("fstop", 2.8)
         elif pres == "track":
             d = float(self.opts.get("dir", 1.0))
             span = float(self.opts.get("span", 1.7))
@@ -248,6 +287,31 @@ class CameraRig:
         return pos, aim, lens, fstop, focus
 
     # ------------------------------------------------------------------
+    def _track_cast_heads(self):
+        """Aim at the real animated eye-line of the cast on the target mark.
+
+        Sitting, kneeling and hiding characters drop a long way below the
+        standing height; a fixed aim height points the lens over their heads.
+        """
+        close, wide = [], []
+        for ci, ch in zip(self.cast_info, self.chars):
+            x = ch["root"].location.x
+            y = ch["root"].location.y
+            dx, dy = abs(x - self.aim.x), abs(y - self.aim.y)
+            if dx > 1.6 or dy > 1.6:
+                continue
+            scale = ch["root"].scale.z
+            z = (ch["root"].location.z +
+                 scale * (ch["hips"].location.y + ch["head"].location.y))
+            wide.append(z)
+            if dx < 0.85 and dy < 0.95:
+                close.append(z)
+        zs = close or wide
+        if not zs:
+            return
+        zs.sort()
+        self.aim.z = zs[len(zs) // 2] + 0.02
+
     def update(self, local_frame: int, world_positions=None):
         u = local_frame / max(1, self.shot["frames"] - 1)
         if world_positions:
@@ -255,6 +319,8 @@ class CameraRig:
                 if ci["who"] in world_positions:
                     ci["world_pos"] = world_positions[ci["who"]]
                     ci["pos"] = (ci["world_pos"].x, ci["world_pos"].y)
+        if self.dynamic_aim:
+            self._track_cast_heads()
         pos, aim, lens, fstop, focus = self._params(u)
         cam = self._cam
         cam.location = pos

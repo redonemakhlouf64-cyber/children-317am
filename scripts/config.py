@@ -90,7 +90,8 @@ ENV_MARKS = {
     },
     "hallway": {
         "center": (0.0, 0.0), "far": (0.0, 6.4), "stairs": (1.7, 4.3),
-        "end": (0.0, 8.2), "mirror": (2.3, 2.1), "door_left": (-2.2, 3.1),
+        "end": (0.0, 8.2), "mirror": (1.4, 2.1), "door_left": (-2.2, 3.1),
+        "clock": (0.0, 7.9),
     },
     "stairs": {"foot": (0.0, 0.0, 0.0), "mid": (0.0, 2.0, 1.4),
                "top": (0.0, 4.1, 2.6)},
@@ -740,6 +741,130 @@ EP8 = _ep(8, "3:17 AM \u2013 The Final Truth", "final-truth",
 
 EPISODES = [EP1, EP2, EP3, EP4, EP5, EP6, EP7, EP8]
 EPISODE_BY_NUM = {e["num"]: e for e in EPISODES}
+
+
+# ---------------------------------------------------------------------------
+# Directed camera notes
+# ---------------------------------------------------------------------------
+# Default presets cover most shots.  The entries below are the ones where the
+# geometry demands a specific camera: wall-mounted targets (mirrors, clocks,
+# upstairs windows), group shots that need a wider lens, POV shots, and the
+# establishing shots that must show a whole house or garden.  ``from``/``to``
+# are world-space camera positions; ``aim`` is the look-at point.
+SHOT_PATCHES = {
+    (1, "s01"): {"cam_opts": {"from": (5.2, -11.8, 4.3), "to": (4.2, -10.2, 3.8),
+                              "aim": (0.0, 3.4, 3.5), "lens": 26, "fstop": 5.6}},
+    (1, "s06"): {"cam_opts": {"from": (0.9, 0.6, 0.42), "to": (0.6, 0.9, 0.46),
+                              "aim": (0.1, 2.3, 0.55), "lens": 30, "fstop": 4.0}},
+    (1, "s08"): {"cam_opts": {"from": (0.9, -0.8, 0.45), "to": (0.7, -0.5, 0.55),
+                              "aim": (0.0, 4.0, 3.55), "lens": 26, "fstop": 4.0}},
+    (1, "s09"): {"target": "clock", "cam_opts": {
+        "from": (0.25, 6.65, 1.72), "to": (0.2, 6.8, 1.76),
+        "aim": (0.0, 7.94, 2.25), "lens": 85, "fstop": 2.8}},
+    (1, "s10"): {"cam_opts": {"from": (1.15, 0.7, 4.95), "to": (3.2, -7.8, 4.2),
+                              "aim": (1.15, 3.36, 4.95), "lens": 35, "fstop": 4.5}},
+    (1, "s11"): {"cast": [("lily", "window_up", "idle", 0.0)],
+                 "cam_opts": {"from": (1.15, 1.7, 4.95), "to": (1.15, 2.0, 4.95),
+                              "aim": (1.15, 3.3, 4.95), "lens": 70, "fstop": 2.4}},
+
+    (2, "s07"): {"cam_opts": {"from": (0.55, -1.5, 1.62), "to": (0.5, -1.3, 1.62),
+                              "aim": (0.9, 1.7, 1.15), "lens": 35, "fstop": 2.8}},
+    (2, "s11"): {"target": "center", "cam_opts": {
+        "from": (0.4, -0.4, 1.55), "to": (0.2, -2.6, 1.6),
+        "lens": 30, "fstop": 4.0}},
+
+    (3, "s02"): {"cam_opts": {"from": (0.5, -3.4, 1.85), "to": (0.4, -3.1, 1.75),
+                              "aim": (-0.55, 1.5, 1.05), "lens": 20, "fstop": 5.6}},
+    (3, "s03"): {"cam_opts": {"from": (0.25, 0.25, 1.45), "to": (0.2, 0.35, 1.4),
+                              "lens": 40, "fstop": 2.8}},
+    (3, "s04"): {"target": "center", "cam_opts": {
+        "from": (-0.25, -1.6, 1.5), "to": (-0.1, -1.2, 1.5),
+        "lens": 50, "fstop": 2.2}},
+    (3, "s09"): {"cam_opts": {"from": (0.18, 0.25, 1.45), "to": (0.14, 0.35, 1.42),
+                              "aim": (0.0, 1.35, 0.86), "lens": 70, "fstop": 2.2}},
+    (3, "s11"): {"cam_opts": {"from": (-0.55, 1.95, 1.55), "to": (-0.35, 2.05, 1.55),
+                              "aim": (1.41, 2.1, 1.55), "lens": 40, "fstop": 2.8}},
+
+    (4, "s01"): {"target": "bed", "cam_opts": {
+        "from": (0.1, -1.2, 1.55), "to": (0.1, -0.8, 1.5),
+        "aim": (0.1, 2.5, 1.2), "lens": 18, "fstop": 4.0}},
+    (4, "s02"): {"env": "garden", "target": "lawn", "cam": "pov",
+                 "cast": [("lily", "lawn", "wave", 0.0)],
+                 "cam_opts": {"from": (1.8, -1.5, 1.9), "to": (1.8, -1.3, 1.9),
+                              "aim": (0.1, 2.2, 0.9), "lens": 40, "fstop": 2.8}},
+    (4, "s03"): {"cam_opts": {"from": (1.9, 4.9, 1.05), "to": (1.6, 4.4, 1.1),
+                              "aim": (0.6, -0.6, 2.1), "lens": 26, "fstop": 4.0}},
+    (4, "s08"): {"cam_opts": {"from": (3.6, 7.4, 3.6), "to": (3.0, 6.4, 3.3),
+                              "aim": (0.0, 2.0, 0.35), "lens": 26, "fstop": 5.6}},
+    (4, "s09"): {"cam_opts": {"lens": 55, "fstop": 2.2}},
+    (4, "s10"): {"cam_opts": {"from": (0.2, 0.8, 1.7), "to": (0.6, 1.6, 0.9),
+                              "aim": (1.35, 2.3, 0.7), "lens": 32, "fstop": 2.8,
+                              "shake": 0.03}},
+    (4, "s11"): {"cam_opts": {"from": (2.15, 3.0, 1.55), "to": (2.25, 3.3, 1.55),
+                              "aim": (2.35, 4.04, 1.55), "lens": 45, "fstop": 2.4}},
+
+    (5, "s07"): {"cam_opts": {"from": (1.42, 0.55, 1.1), "to": (1.5, 0.7, 1.0),
+                              "aim": (1.5, 2.1, 0.12), "lens": 55, "fstop": 2.8}},
+    (5, "s08"): {"cam_opts": {"from": (0.9, -0.8, 0.45), "to": (0.7, -0.5, 0.55),
+                              "aim": (0.0, 4.0, 3.55), "lens": 26, "fstop": 4.0}},
+    (5, "s09"): {"cam_opts": {"from": (1.2, -0.9, 1.66), "to": (1.25, -0.6, 1.64),
+                              "aim": (1.35, 1.8, 0.7), "lens": 32, "fstop": 2.8}},
+    (5, "s10"): {"target": "center", "cam_opts": {
+        "from": (0.65, -1.5, 1.4), "to": (0.5, -1.2, 1.4),
+        "aim": (0.05, 2.0, 1.15), "lens": 32, "fstop": 2.8}},
+
+    (6, "s06"): {"target": "center", "cam_opts": {
+        "from": (-0.15, -1.2, 1.3), "to": (-0.1, -1.0, 1.3),
+        "lens": 50, "fstop": 2.2}},
+    (6, "s07"): {"cast": [], "cam_opts": {
+        "from": (0.0, 0.2, 1.35), "to": (0.0, 0.9, 2.0),
+        "aim": (0.0, 4.2, 4.15), "lens": 22, "fstop": 4.0}},
+    (6, "s10"): {"cam_opts": {"from": (0.2, 1.2, 1.55), "to": (0.1, 1.9, 1.55),
+                              "aim": (0.0, 6.5, 1.05), "lens": 35, "fstop": 2.8}},
+    (6, "s11"): {"cam_opts": {"from": (0.35, -1.0, 1.65), "to": (0.3, -3.3, 1.95),
+                              "aim": (0.0, 0.7, 0.95), "lens": 18, "fstop": 4.0}},
+
+    (7, "s06"): {"cam_opts": {"lens": 55, "fstop": 2.4}},
+    (7, "s11"): {"cam_opts": {"lens": 50, "fstop": 2.2}},
+
+    (8, "s01"): {"cam_opts": {"from": (-5.2, -13.5, 4.6), "to": (-4.3, -12.0, 4.2),
+                              "aim": (0.0, 3.2, 3.5), "lens": 24, "fstop": 5.6}},
+    (8, "s03"): {"cam_opts": {"from": (0.9, -1.9, 1.65), "to": (0.8, -1.6, 1.65),
+                              "aim": (0.0, 2.3, 1.15), "lens": 32, "fstop": 2.8}},
+    (8, "s05"): {"cam_opts": {"from": (1.7, -1.0, 1.5), "to": (1.5, -0.7, 1.5),
+                              "aim": (1.3, 1.65, 1.05), "lens": 40, "fstop": 2.8}},
+    (8, "s06"): {"cam_opts": {"lens": 55, "fstop": 2.4}},
+    (8, "s08"): {"cast": [("mira", "door", "open", 0.0), ("noor", "door", "idle", 0.0),
+                          ("sami", "door", "idle", 0.0)],
+                 "cam_opts": {"from": (0.4, -0.5, 1.6), "to": (0.35, -0.2, 1.6),
+                              "aim": (0.0, 2.7, 1.0), "lens": 24, "fstop": 4.0}},
+    (8, "s09"): {"cam_opts": {"from": (-1.2, 0.5, 0.45), "to": (-1.0, 0.7, 0.5),
+                              "aim": (0.4, 1.8, 1.15), "lens": 28, "fstop": 3.5}},
+    (8, "s10"): {"cam_opts": {"from": (4.8, -10.5, 3.7), "to": (3.8, -9.2, 3.3),
+                              "aim": (0.0, 0.2, 1.6), "lens": 28, "fstop": 5.6}},
+    (8, "s11"): {"cam_opts": {"from": (1.15, -2.5, 4.55), "to": (1.15, 0.7, 4.85),
+                              "aim": (1.15, 3.36, 4.95), "lens": 45, "fstop": 3.2}},
+    (8, "s12"): {"cast": [("lily", "window_up", "idle", 0.0)],
+                 "cam_opts": {"from": (1.15, 1.8, 4.95), "to": (1.15, 2.0, 4.95),
+                              "aim": (1.15, 3.3, 4.95), "lens": 60, "fstop": 2.4}},
+}
+
+
+def _apply_patches():
+    for (ep_num, sid), patch in SHOT_PATCHES.items():
+        s = next(x for x in EPISODE_BY_NUM[ep_num]["shots"] if x["id"] == sid)
+        for key, val in patch.items():
+            if key == "cam_opts":
+                s.setdefault("cam_opts", {}).update(val)
+            elif key == "cast":
+                s["cast"] = [{"who": c[0], "at": c[1], "action": c[2],
+                              "facing": (c[3] if len(c) > 3 else 0.0)}
+                             for c in val]
+            else:
+                s[key] = val
+
+
+_apply_patches()
 
 
 def all_shots(ep_num: int | None = None):
