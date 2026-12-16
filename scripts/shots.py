@@ -115,7 +115,8 @@ def _layout(cdefs, env, shot):
                 dx = (i - (n - 1) / 2.0) * 0.62
             # keep children slightly closer to camera than adults on the same mark
             dy = -0.20 * i if n > 1 else 0.0
-            out.append({**c, "pos": (mx + dx, my + dy), "z": mz})
+            out.append({**c, "pos": (mx + dx + c.get("dx", 0.0), my + dy),
+                        "z": mz})
     return out
 
 
@@ -174,12 +175,10 @@ def build(ep_num, shot, scene):
     # ---- camera rig ----
     rig = cinema.setup(scene, env, shot, cast_info, cast)
 
-    # billboard every character toward the lens (feet anchored)
-    for c in cast:
-        con = c["root"].constraints.new("TRACK_TO")
-        con.target = rig._cam
-        con.track_axis = "TRACK_Z"
-        con.up_axis = "UP_Y"
+    # Characters are billboarded horizontally in update() (yaw around the
+    # vertical axis).  A Track-To constraint would tilt the standee back
+    # toward an elevated lens, shortening the figure and dropping the head
+    # out of medium/close framing.
 
     # ---- effects ----
     st = fx.build(scene, shot, env)
@@ -273,6 +272,14 @@ def build(ep_num, shot, scene):
                 expr=expr,
             )
         rig.update(local_frame, positions)
+        # horizontal billboard: local +Z faces the camera in plan view while
+        # local +Y stays world up, so feet and height remain exact.
+        cam_loc = rig._cam.location
+        for c in cast:
+            r = c["root"]
+            az = math.atan2(cam_loc.y - r.location.y, cam_loc.x - r.location.x)
+            r.rotation_euler = (math.radians(90.0), 0.0,
+                                az + math.radians(90.0))
         st.update(t)
         if local_frame % 10 == 0:
             cam = rig._cam

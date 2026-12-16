@@ -183,8 +183,9 @@ class CameraRig:
             lens = self.opts.get("lens", 28)
             fstop = self.opts.get("fstop", 4.0)
         elif pres == "high":
+            # stay below the 2.7-2.9 m ceilings of every interior set
             pos = Vector((self.mark.x + side + 0.5, self.mark.y - back,
-                          height + 1.4))
+                          min(height + 1.05, 2.44)))
             lens = self.opts.get("lens", 35)
             fstop = self.opts.get("fstop", 4.0)
         elif pres == "ots":
@@ -199,9 +200,9 @@ class CameraRig:
                     base = Vector((ci["pos"][0], ci["pos"][1], 0.0))
             if base is None:
                 base = self.mark
-            pos = Vector((base.x + 0.16, base.y - 0.72, 1.60))
-            aim = Vector((self.aim.x, self.aim.y, max(1.0, aim.z * 0.92)))
-            lens = self.opts.get("lens", 28)
+            pos = Vector((base.x + 0.42, base.y - 1.20, 1.58))
+            aim = Vector((self.aim.x, self.aim.y, max(1.05, aim.z)))
+            lens = self.opts.get("lens", 32)
             fstop = self.opts.get("fstop", 2.8)
         elif pres == "track":
             d = float(self.opts.get("dir", 1.0))

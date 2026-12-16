@@ -86,7 +86,8 @@ ENV_MARKS = {
     },
     "foyer": {
         "center": (0.0, 0.0), "door": (0.0, 2.7), "stairfoot": (-2.1, 1.3),
-        "window": (2.3, 1.2), "hallmouth": (-3.0, 0.2), "westwall": (2.6, 0.0),
+        "window": (2.3, 1.2), "window_face": (2.25, 3.62),
+        "hallmouth": (-3.0, 0.2), "westwall": (2.6, 0.0),
     },
     "hallway": {
         "center": (0.0, 0.0), "far": (0.0, 6.4), "stairs": (1.7, 4.3),
@@ -851,17 +852,91 @@ SHOT_PATCHES = {
 
 
 def _apply_patches():
+
     for (ep_num, sid), patch in SHOT_PATCHES.items():
         s = next(x for x in EPISODE_BY_NUM[ep_num]["shots"] if x["id"] == sid)
         for key, val in patch.items():
             if key == "cam_opts":
                 s.setdefault("cam_opts", {}).update(val)
             elif key == "cast":
-                s["cast"] = [{"who": c[0], "at": c[1], "action": c[2],
-                              "facing": (c[3] if len(c) > 3 else 0.0)}
-                             for c in val]
+                cs = []
+                for c in val:
+                    d = {"who": c[0], "at": c[1], "action": c[2],
+                         "facing": (c[3] if len(c) > 3 else 0.0)}
+                    if len(c) > 4:
+                        d["dx"] = c[4]
+                    cs.append(d)
+                s["cast"] = cs
             else:
                 s[key] = val
+
+
+# second-pass direction after visual QC of the smoke stills
+SHOT_PATCHES.update({
+    (1, "s09"): {"target": "clock", "cam_opts": {
+        "from": (0.35, 5.95, 1.78), "to": (0.3, 6.15, 1.82),
+        "aim": (0.0, 7.94, 2.25), "lens": 70, "fstop": 2.8}},
+    (1, "s11"): {"cast": [("lily", "window_up", "idle", 0.0, -0.27)],
+                 "cam_opts": {"from": (0.88, 1.55, 5.10), "to": (0.88, 1.85, 5.10),
+                              "aim": (0.88, 3.3, 5.10), "lens": 50, "fstop": 2.4}},
+    (2, "s04"): {"cam_opts": {"from": (0.6, -2.6, 0.45), "to": (0.4, -2.3, 0.5),
+                              "aim": (0.0, -1.6, 1.0), "lens": 24, "fstop": 3.5}},
+    (2, "s06"): {"cam_opts": {"lens": 45, "fstop": 2.2}},
+    (2, "s07"): {"cam_opts": {"from": (0.45, -0.7, 1.62), "to": (0.4, -0.55, 1.62),
+                              "aim": (0.9, 1.7, 1.12), "lens": 24, "fstop": 2.8}},
+    (2, "s08"): {"cam_opts": {"from": (0.8, -0.4, 1.8), "to": (0.6, -2.0, 1.2),
+                              "aim": (0.0, -1.4, 0.9), "lens": 28, "fstop": 3.0,
+                              "shake": 0.03}},
+    (3, "s03"): {"cam_opts": {"from": (0.45, 0.25, 1.15), "to": (0.55, 0.35, 1.1),
+                              "aim": (0.62, 1.35, 0.95), "lens": 45, "fstop": 2.8}},
+    (3, "s04"): {"target": "center"},
+    (4, "s03"): {"cam_opts": {"from": (1.6, 4.0, 1.2), "to": (1.3, 3.6, 1.15),
+                              "aim": (0.5, -0.6, 2.0), "lens": 26, "fstop": 4.0}},
+    (4, "s06"): {"cam_opts": {"from": (0.7, 2.0, 1.7), "to": (0.9, 2.4, 1.65),
+                              "aim": (1.0, 3.16, 1.65), "lens": 45, "fstop": 4.0}},
+    (4, "s07"): {"cam_opts": {"from": (0.35, -1.2, 1.55), "to": (0.2, -0.8, 1.55),
+                              "aim": (1.6, 2.0, 1.35), "lens": 26, "fstop": 2.8}},
+    (4, "s10"): {"cam_opts": {"from": (0.0, 0.8, 1.7), "to": (0.5, 1.5, 0.9),
+                              "aim": (1.35, 2.3, 0.45), "lens": 28, "fstop": 3.5,
+                              "shake": 0.03}},
+    (4, "s11"): {"cast": [("lily", "window_face", "idle", 0.0)],
+                 "cam_opts": {"from": (2.1, 2.55, 1.1), "to": (2.15, 2.75, 1.1),
+                              "aim": (2.25, 4.04, 1.2), "lens": 40, "fstop": 2.8}},
+    (5, "s01"): {"cam_opts": {"from": (2.2, -2.4, 1.6), "to": (1.8, -2.0, 1.5),
+                              "aim": (-0.3, 1.2, 1.0), "lens": 24, "fstop": 4.0}},
+    (5, "s03"): {"target": "center", "cast": [("sami", "center", "reach", 0.0)],
+                 "cam_opts": {"lens": 50, "fstop": 2.4}},
+    (5, "s04"): {"cast": [("sami", "center", "kneel", 0.0)]},
+    (5, "s05"): {"cam_opts": {"from": (-2.0, 0.2, 1.2), "to": (-2.0, 0.4, 1.2),
+                              "aim": (-2.0, 1.75, 1.2), "lens": 45, "fstop": 3.2}},
+    (5, "s07"): {"cam_opts": {"from": (1.25, 0.2, 0.9), "to": (1.35, 0.35, 0.85),
+                              "aim": (1.5, 2.1, 0.05), "lens": 50, "fstop": 4.0}},
+    (5, "s09"): {"cam_opts": {"from": (1.0, -0.4, 1.66), "to": (1.05, -0.2, 1.64),
+                              "aim": (1.35, 1.8, 0.7), "lens": 26, "fstop": 2.8}},
+    (5, "s10"): {"target": "center", "cam_opts": {
+        "from": (1.6, -1.2, 1.4), "to": (1.4, -0.9, 1.4),
+        "aim": (0.0, 1.2, 1.1), "lens": 30, "fstop": 2.8}},
+    (5, "s11"): {"cam_opts": {"from": (-2.0, 0.2, 1.2), "to": (-2.0, 0.4, 1.2),
+                              "aim": (-2.0, 1.75, 1.2), "lens": 45, "fstop": 3.2}},
+    (6, "s01"): {"cam_opts": {"from": (0.9, -2.6, 1.75), "to": (0.7, -2.3, 1.65),
+                              "aim": (-0.2, 1.4, 1.15), "lens": 24, "fstop": 4.0}},
+    (6, "s03"): {"cam_opts": {"lens": 26, "back": 2.6, "side": 0.2, "fstop": 3.5}},
+    (6, "s07"): {"cast": [], "cam_opts": {
+        "from": (0.0, 0.2, 1.35), "to": (0.0, 0.9, 2.0),
+        "aim": (0.0, 4.2, 4.0), "lens": 20, "fstop": 4.0}},
+    (7, "s04"): {"target": "floor", "cam": "medium",
+                 "cast": [("sami", "floor", "idle", 0.0)],
+                 "cam_opts": {"lens": 45, "fstop": 2.8}},
+    (8, "s02"): {"cast": [("mira", "door", "look", 0.0)],
+                 "cam_opts": {"from": (0.6, 0.1, 1.55), "to": (0.45, 0.5, 1.55),
+                              "lens": 28, "fstop": 2.8}},
+    (8, "s05"): {"cam_opts": {"lens": 36, "fstop": 2.8}},
+    (8, "s11"): {"cam_opts": {"from": (1.15, -3.0, 4.5), "to": (1.15, 0.4, 4.85),
+                              "aim": (1.15, 3.36, 4.95), "lens": 55, "fstop": 3.2}},
+    (8, "s12"): {"cast": [("lily", "window_up", "idle", 0.0, -0.27)],
+                 "cam_opts": {"from": (0.88, 1.55, 5.10), "to": (0.88, 1.85, 5.10),
+                              "aim": (0.88, 3.3, 5.10), "lens": 50, "fstop": 2.4}},
+})
 
 
 _apply_patches()

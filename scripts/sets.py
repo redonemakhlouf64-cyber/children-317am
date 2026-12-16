@@ -781,7 +781,7 @@ def foyer(scene, mood="night"):
     table("console", 1.55, 3.6, w=1.2, d=0.4, h=0.78)
     cylinder("vase", (1.55, 3.6, 0.93), 0.09, 0.24,
              mat("vase", "#4A5A58", rough=0.3), verts=18)
-    light_point("foyer_light", (0, 1.6, 2.55), 34, "#FFD9AE", 0.1)
+    light_point("foyer_light", (0, 1.6, 2.55), 62, "#FFD9AE", 0.12)
     lamp_ceiling("foyer_lamp", 0, 1.6, 2.5, energy=0, color="#FFD9AE")
     clock_face("foyer_clock", -0.2, 4.02, 2.35, r=0.24)
     # rug
@@ -790,6 +790,7 @@ def foyer(scene, mood="night"):
     return {
         "marks": {"center": (0.0, 0.0), "door": (0.0, 2.7),
                   "stairfoot": (-2.1, 1.3), "window": (2.35, 2.2),
+                  "window_face": (2.25, 3.62),
                   "hallmouth": (-3.0, 0.2), "westwall": (2.6, 0.0)},
         "camera": (1.4, -3.4, 1.6), "target": (0.0, 2.6, 1.7),
         "bounds": (-3, 3, -4, 4.1), "lights": _LIGHTS,
@@ -858,8 +859,10 @@ def stairs(scene, mood="night"):
         mat("rail", "#3A2A20", rough=0.45), bevel=0.01)
     # window on the landing wall
     window("st_window", 0.9, 4.95, 0, 0.7, 0.9, z=2.0, curtains=False)
-    for i, z in enumerate((2.5, 4.3)):
-        light_point(f"st_bulb{i}", (-1.3, 1.2 + i * 1.2, z), 18, "#FFCF98", 0.05)
+    for i, z in enumerate((2.45, 4.3)):
+        light_point(f"st_bulb{i}", (-1.2, 1.2 + i * 1.2, z), 38, "#FFCF98", 0.09)
+    light_point("st_fill_low", (0.0, 0.9, 1.15), 20, "#FFD9AE", 0.12)
+    light_point("st_fill_high", (0.0, 3.1, 2.35), 30, "#FFD9AE", 0.12)
     picture("st_pic", -w / 2 + 0.08, 1.4, 1.8, 0.34, 0.44,
             rot_z=math.radians(90), art="#3A3236")
     return {
@@ -1013,8 +1016,8 @@ def attic(scene, mood="dark"):
             beam, bevel=0.01)
     box("attic_hatch", (0, -2.4, 0.10), (1.0, 1.0, 0.16), beam, bevel=0.01)
     # hatch light from below
-    light_area("hatch_light", (0, -2.4, 0.4), (0, -1.4, 2.4), 60, "#FFCE96",
-               size=0.5)
+    light_area("hatch_light", (0, -2.4, 0.4), (0, -1.4, 2.4), 110, "#FFCE96",
+               size=0.7)
     # clutter
     for i, (x, y, s, rz) in enumerate([(1.6, 1.6, 0.62, 0.2), (1.9, 2.3, 0.5, -0.4),
                                        (1.2, 2.5, 0.42, 0.6), (-1.9, 2.1, 0.55, 0.1),
@@ -1028,14 +1031,14 @@ def attic(scene, mood="dark"):
     cylinder("plate", (0.5, 1.6, 0.06), 0.12, 0.03,
              mat("plate", "#8E8A7C", rough=0.6), verts=18)
     # hanging bulb (flicker target)
-    lamp_ceiling("attic_lamp", 0, 0.9, 2.55, energy=30, color="#FFC98A")
+    lamp_ceiling("attic_lamp", 0, 0.9, 2.55, energy=55, color="#FFC98A")
     # tiny dormer window
     window("attic_win", 2.4, 3.15, math.radians(-90), 0.7, 0.8, z=2.0,
            curtains=False)
     # boxes with wall marks
     poster("attic_photo", 0.9, 3.1, 1.5, 0.35, 0.45, 0, "#3A3A42")
-    light_area("attic_moon", (2.0, 2.0, 2.4), (0, 0.5, 0.6), 24, "#8FA6C8",
-               size=0.6)
+    light_area("attic_moon", (2.0, 2.0, 2.4), (0, 0.5, 0.6), 42, "#8FA6C8",
+               size=0.7)
     return {
         "marks": {"center": (0.0, 0.6), "hatch": (0.0, -1.8),
                   "chair": (-1.0, 1.7), "boxes": (1.3, 1.7),
