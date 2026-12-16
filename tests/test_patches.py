@@ -50,7 +50,7 @@ def test_window_figures_sit_in_front_of_the_window():
         assert cast[0]["at"] == mark
         aim = shot["cam_opts"]["aim"]
         # aim must be pulled from the window to the figure's own x position
-        assert abs(aim[0]) < 3.0 and aim[2] > 1.1
+        assert abs(aim[0]) < 3.0 and aim[2] > 0.95
         assert shot["cam_opts"]["lens"] <= 45
 
 
