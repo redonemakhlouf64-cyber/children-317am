@@ -1,0 +1,11 @@
+{
+  "episode": 5,
+  "duration_s": 60.0,
+  "rain": false,
+  "sfx_cues": 22,
+  "narr_rms": 0.0803,
+  "music_rms": 0.0653,
+  "mix_peak": 0.92,
+  "motif": "drone",
+  "tempo": 44
+}

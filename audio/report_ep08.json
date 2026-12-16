@@ -1,0 +1,11 @@
+{
+  "episode": 8,
+  "duration_s": 60.0,
+  "rain": true,
+  "sfx_cues": 24,
+  "narr_rms": 0.0838,
+  "music_rms": 0.0656,
+  "mix_peak": 0.92,
+  "motif": "requiem",
+  "tempo": 46
+}

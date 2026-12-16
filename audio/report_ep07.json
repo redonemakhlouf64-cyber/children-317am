@@ -1,0 +1,11 @@
+{
+  "episode": 7,
+  "duration_s": 60.0,
+  "rain": true,
+  "sfx_cues": 21,
+  "narr_rms": 0.0885,
+  "music_rms": 0.0636,
+  "mix_peak": 0.92,
+  "motif": "choir",
+  "tempo": 42
+}

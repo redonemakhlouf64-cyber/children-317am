@@ -1,0 +1,95 @@
+{
+  "episodes": {
+    "1": {
+      "lines": 15,
+      "rms": 0.0888,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor",
+        "sami"
+      ]
+    },
+    "2": {
+      "lines": 15,
+      "rms": 0.0766,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor",
+        "sami"
+      ]
+    },
+    "3": {
+      "lines": 14,
+      "rms": 0.0926,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor"
+      ]
+    },
+    "4": {
+      "lines": 13,
+      "rms": 0.0848,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor"
+      ]
+    },
+    "5": {
+      "lines": 13,
+      "rms": 0.0803,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "sami"
+      ]
+    },
+    "6": {
+      "lines": 11,
+      "rms": 0.0792,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor"
+      ]
+    },
+    "7": {
+      "lines": 14,
+      "rms": 0.0885,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor",
+        "sami"
+      ]
+    },
+    "8": {
+      "lines": 15,
+      "rms": 0.0838,
+      "duration_s": 60.0,
+      "voices": [
+        "lily",
+        "mira",
+        "narrator",
+        "noor"
+      ]
+    }
+  }
+}

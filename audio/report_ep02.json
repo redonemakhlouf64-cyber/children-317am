@@ -1,0 +1,11 @@
+{
+  "episode": 2,
+  "duration_s": 60.0,
+  "rain": true,
+  "sfx_cues": 24,
+  "narr_rms": 0.0766,
+  "music_rms": 0.0653,
+  "mix_peak": 0.92,
+  "motif": "footsteps",
+  "tempo": 52
+}

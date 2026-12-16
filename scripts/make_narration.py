@@ -286,8 +286,17 @@ def main(argv=None):
             "voices": sorted({m["speaker"] for m in metas}),
         }
         print(f"[narr] episode {ep}: {len(metas)} lines, rms={rms:.4f}", flush=True)
-    config.save_json(NARR / "lipsync.json", lipsync)
-    config.save_json(NARR / "manifest.json", manifest)
+    # merge with previous runs so single-episode repairs never drop the others
+    for name, fresh in (("lipsync.json", lipsync), ("manifest.json", manifest)):
+        path = NARR / name
+        if path.exists():
+            try:
+                old = json.loads(path.read_text())
+                old.setdefault("episodes", {}).update(fresh["episodes"])
+                fresh = old
+            except Exception:
+                pass
+        config.save_json(path, fresh)
     print(f"[narr] wrote {NARR / 'lipsync.json'}", flush=True)
 
 

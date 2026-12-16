@@ -1,0 +1,11 @@
+{
+  "episode": 3,
+  "duration_s": 60.0,
+  "rain": true,
+  "sfx_cues": 18,
+  "narr_rms": 0.0926,
+  "music_rms": 0.0657,
+  "mix_peak": 0.92,
+  "motif": "music_box",
+  "tempo": 56
+}

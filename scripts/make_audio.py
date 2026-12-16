@@ -56,14 +56,18 @@ def fft_filter(x, lo=None, hi=None, soft=0.1):
 
 
 def env_adsr(n, a=0.01, d=0.1, s=0.6, r=0.3, sus=0.7):
-    t = np.linspace(0, 1, n, dtype=np.float32)
+    """ADSR in seconds (a/d/r), clamped to the block length."""
     e = np.ones(n, dtype=np.float32)
-    ai = max(1, int(a * n))
-    di = max(1, int(d * n))
-    ri = max(1, int(r * n))
-    e[:ai] = np.linspace(0, 1, ai)
-    e[ai:ai + di] = np.linspace(1, sus, min(di, n - ai))
-    e[-ri:] *= np.linspace(1, 0, ri)
+    ai = min(n, max(1, int(a * SR)))
+    di = min(n - ai, max(1, int(d * SR))) if n > ai else 0
+    ri = min(n - ai - di, max(1, int(r * SR))) if n > ai + di else 0
+    e[:ai] = np.linspace(0, 1, ai, dtype=np.float32)
+    if di:
+        e[ai:ai + di] = np.linspace(1, sus, di, dtype=np.float32)
+    if ai + di < n:
+        e[ai + di:] = sus
+    if ri:
+        e[-ri:] *= np.linspace(1, 0, ri, dtype=np.float32)
     return e
 
 
