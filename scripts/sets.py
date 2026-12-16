@@ -317,7 +317,12 @@ def light_spot(name, loc, target, energy, color, angle=0.6, size=0.2):
 
 
 def _aim(ob, target):
-    d = Vector(target) - Vector(ob.location)
+    t = tuple(target)
+    if len(t) == 2:
+        t = (t[0], t[1], 0.0)
+    d = Vector(t) - Vector(ob.location)
+    if d.length < 1e-6:
+        d = Vector((0.0, 0.0, -1.0))
     ob.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
 
 
