@@ -1,1 +1,1 @@
-in_progress		Scene smoke test	Scene smoke test	master	workflow_dispatch	49786352691	2m54s	2026-12-16T11:30:26Z
+completed	success	Scene smoke test	Scene smoke test	master	workflow_dispatch	49786352691	9m32s	2026-12-16T11:30:26Z
