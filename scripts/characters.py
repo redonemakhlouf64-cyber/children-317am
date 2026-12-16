@@ -197,7 +197,7 @@ def _head(c, s, skin, skin_shade, hair, hair_dark, eye_col, lips, ink):
 
     with layer(z0):
         # back hair mass (behind everything)
-        style = c["spec"]["hair_style"]
+        style = c["def"]["hair_style"]
         if style == "bun":
             ellipse("hair_bun", 0, 0.085, rx * 0.62, rx * 0.55, hair_dark,
                     parent=head, seg=36)
