@@ -346,13 +346,14 @@ class CameraRig:
         if hit_d is None:
             return pos
         full = (pos - aim).length
-        # Obstructions nearer than ~1 m to the subject are furniture or cast
-        # pieces around the mark, never a wall behind the camera: leave those
-        # shots alone instead of collapsing the lens onto the subject.
-        if hit_d < 1.05 or hit_d > full - 0.10 or full < 1.6:
+        # Only rescue a lens that is actually buried in a wall / slab / crate.
+        # An obstruction further than ~0.55 m in front of the camera is
+        # foreground set dressing, not a camera collision: pulling in for it
+        # would shove the lens past the actors.
+        if full < 1.0 or hit_d > full - 0.55:
             return pos
         direction = (pos - aim) / full
-        return aim + direction * max(1.05, hit_d - 0.24)
+        return aim + direction * max(0.55, hit_d - 0.22)
 
     # ------------------------------------------------------------------
     def _track_cast_heads(self):

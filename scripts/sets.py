@@ -832,6 +832,8 @@ def hallway(scene, mood="night"):
           mat("runner", "#3A2A2E", rough=1.0, bump=0.4, noise_scale=35))
     for i, yy in enumerate((-1.0, 2.6, 6.2)):
         lamp_ceiling(f"hall_lamp{i}", 0, yy, 2.45, energy=26, color="#FFD2A0")
+    # soft bounce in front of the mirror so reflections are not black
+    light_point("hall_mirror_fill", (0.35, 2.1, 1.7), 24, "#FFD8B4", 0.10)
     clock_face("hall_clock", 0.0, 7.94, 2.25, r=0.24)
     return {
         "marks": {"center": (0.0, 0.0), "far": (0.0, 6.4), "stairs": (1.7, 4.3),
