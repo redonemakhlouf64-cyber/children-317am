@@ -894,7 +894,7 @@ def _bedroom(scene, mood, shell, accent_light="#FFD2A0", glass_bars=False,
              mat("brass", "#8C6B3A", metal=0.9, rough=0.35),
              rot=(math.radians(90), 0, 0), verts=12)
     # toys / books
-    crate(f"{shell}_toybox", (1.75, 0.9, 0.0), s=0.55, tone="#4A3A2C")
+    crate(f"{shell}_toybox", 1.75, 0.9, 0.0, s=0.55, tone="#4A3A2C")
     table(f"{shell}_nightstand", -0.05, 0.65, w=0.45, d=0.4, h=0.52)
     if desk:
         table(f"{shell}_desk", 1.8, 1.2, w=1.3, d=0.6, h=0.74)
