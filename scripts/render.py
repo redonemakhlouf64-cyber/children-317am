@@ -312,25 +312,30 @@ def run_shard(ep_num, index, num, preset, out, segments=None, resume=False,
                   flush=True)
             continue
         scene, update, meta, _ = open_shot(ep_num, shot, preset)
-        config.save_json(frames_dir / f"meta_ep{ep_num}_{sid}.json", meta)
         print(f"[shard {index}] {sid}: {len(todo)} frames", flush=True)
-        for n, (lf, gf, target) in enumerate(todo):
-            update(lf)
-            t0 = time.time()
-            render_frame(scene, target.resolve())
-            rendered += 1
-            if n % 10 == 0 or n == len(todo) - 1:
-                el = time.time() - t_all
-                print(f"[shard {index}] {sid} f={lf} g={gf} "
-                      f"{time.time() - t0:.1f}s  total {rendered} frames, "
-                      f"avg {el / max(1, rendered):.1f}s/frame", flush=True)
-            if time_budget and (time.time() - t_all) > time_budget:
-                print(f"[shard {index}] time budget hit at frame {gf}; resume later",
-                      flush=True)
-                break
-        else:
-            continue
-        break
+        timed_out = False
+        try:
+            for n, (lf, gf, target) in enumerate(todo):
+                update(lf)
+                t0 = time.time()
+                render_frame(scene, target.resolve())
+                rendered += 1
+                if n % 10 == 0 or n == len(todo) - 1:
+                    el = time.time() - t_all
+                    print(f"[shard {index}] {sid} f={lf} g={gf} "
+                          f"{time.time() - t0:.1f}s  total {rendered} frames, "
+                          f"avg {el / max(1, rendered):.1f}s/frame", flush=True)
+                if time_budget and (time.time() - t_all) > time_budget:
+                    print(f"[shard {index}] time budget hit at frame {gf}; resume later",
+                          flush=True)
+                    timed_out = True
+                    break
+        finally:
+            # update() fills camera/feet samples in place, so the metadata
+            # must be written after the frames have been posed.
+            config.save_json(frames_dir / f"meta_ep{ep_num}_{sid}.json", meta)
+        if timed_out:
+            break
     seg_path = None
     if segments:
         missing = [gf for gf in range(g0, g1)
