@@ -506,6 +506,17 @@ def chair(name, x, y, rot_z=0.0, seat="#4A3527"):
         bevel=0.01, rot_z=rot_z)
 
 
+def stool(name, x, y, h=0.42, r=0.19, seat="#4A3527"):
+    """Low backless stool so seated kids read as sitting at the table."""
+    m = mat_wood(f"{name}_wood", seat, "#31241A")
+    cylinder(f"{name}_seat", (x, y, h - 0.03), r, 0.06, m, verts=20)
+    for i in range(4):
+        ang = math.radians(45 + i * 90)
+        cylinder(f"{name}_leg{i}", (x + math.cos(ang) * r * 0.7,
+                                    y + math.sin(ang) * r * 0.7, (h - 0.06) / 2),
+                 0.025, h - 0.06, m, verts=8)
+
+
 def table(name, x, y, w=1.8, d=0.95, h=0.76, top="#4B3728"):
     m = mat_wood(f"{name}_wood", top, "#32251A")
     box(f"{name}_top", (x, y, h), (w, d, 0.06), m, bevel=0.012)
@@ -965,6 +976,10 @@ def kitchen(scene, mood="dawn"):
     table("kit_table", 0, 1.4, w=1.9, d=1.0, h=0.76, top="#5A4632")
     for i, (x, y) in enumerate([(-1.0, 1.45), (1.0, 1.45), (0, 2.2)]):
         chair(f"kchair{i}", x, y, rot_z=math.radians(0 if i < 2 else 180))
+    # the table mark sits in front of the tabletop: give those two children
+    # low stools so they read as seated rather than splayed on the floor
+    for i, x in enumerate((-0.31, 0.31)):
+        stool(f"kstool{i}", x, 0.84)
     # clock
     clock_face("kit_clock", 0, 3.42, 2.2, r=0.2)
     # window over the sink
