@@ -11,8 +11,8 @@
       "display_title": "Episode render",
       "run_number": 1,
       "event": "workflow_dispatch",
-      "status": "queued",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "failure",
       "workflow_id": 456287318,
       "check_suite_id": 135199268397,
       "check_suite_node_id": "CS_kwDOWVjqOM8AAAAfeoEeLQ",
@@ -22,7 +22,7 @@
 
       ],
       "created_at": "2026-12-17T09:35:33Z",
-      "updated_at": "2026-12-17T09:35:44Z",
+      "updated_at": "2026-12-17T09:49:18Z",
       "actor": {
         "login": "redonemakhlouf64-cyber",
         "id": 319001341,

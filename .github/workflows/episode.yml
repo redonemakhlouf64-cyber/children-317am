@@ -193,7 +193,8 @@ jobs:
             --segments "output/ep$EP/segments" \
             --meta "output/ep$EP/meta" \
             --out "output/final/children_317am_ep$(printf '%02d' $EP).mp4" \
-            --report "output/final/report_ep$(printf '%02d' $EP).json"
+            --report "output/final/report_ep$(printf '%02d' $EP).json" \
+            $([ "${{ inputs.preset }}" = "preview" ] && echo --preview)
 
       - name: Write delivery checksums
         run: |

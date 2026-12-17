@@ -204,7 +204,7 @@ def finalize_episode(ep: int, ap) -> dict:
     make_contact_sheet(out, sheet, ep)
 
     meta_dir = Path(ap.meta) if getattr(ap, "meta", None) else out.parent
-    rep = qc.check_episode(ep, out, meta_dir)
+    rep = qc.check_episode(ep, out, meta_dir, preview=bool(getattr(ap, "preview", False)))
     rep["file"] = str(out)
     rep["size_bytes"] = out.stat().st_size
     rep["sha256"] = sha256_file(out)
@@ -243,6 +243,8 @@ def main(argv=None):
     ap.add_argument("--out-dir", default=str(config.ROOT / "output" / "final"))
     ap.add_argument("--report", default=None)
     ap.add_argument("--crf", type=int, default=17)
+    ap.add_argument("--preview", action="store_true",
+                    help="half-res approval cut: resolution is reported as a warning")
     args = ap.parse_args(argv)
     eps = list(range(1, 9)) if args.episode == "all" else [
         int(x) for x in args.episode.split(",")]

@@ -77,7 +77,7 @@ def db(x: float) -> float:
 
 
 # ---------------------------------------------------------------------------
-def check_video(path: Path, report: dict, fps=30, nframes=1800):
+def check_video(path: Path, report: dict, fps=30, nframes=1800, preview=False):
     checks = report.setdefault("checks", [])
 
     def add(name, ok, detail, hard=True):
@@ -93,7 +93,7 @@ def check_video(path: Path, report: dict, fps=30, nframes=1800):
         return pr
     w, h = int(v["width"]), int(v["height"])
     add("resolution", (w, h) == (config.WIDTH, config.HEIGHT),
-        f"{w}x{h} (want {config.WIDTH}x{config.HEIGHT})")
+        f"{w}x{h} (want {config.WIDTH}x{config.HEIGHT})", hard=not preview)
     fr = v.get("r_frame_rate", "0/1")
     try:
         num, den = fr.split("/")
@@ -345,10 +345,11 @@ def check_scene_meta(meta_dir: Path, ep: int, report: dict):
     report["scene"] = {"shots": len(found), "expected": len(expected)}
 
 
-def check_episode(ep: int, video: Path, meta_dir: Path | None = None) -> dict:
+def check_episode(ep: int, video: Path, meta_dir: Path | None = None,
+                  preview: bool = False) -> dict:
     report = {"episode": ep, "title": config.EPISODE_BY_NUM[ep]["title"],
               "video": str(video), "checks": []}
-    check_video(video, report)
+    check_video(video, report, preview=preview)
     check_audio(video, ep, report)
     check_subtitles(config.ROOT / "captions" / f"ep{ep:02d}.en.ass", ep, report)
     if meta_dir is None:
