@@ -391,7 +391,10 @@ class CameraRig:
         if self.dynamic_aim:
             self._track_cast_heads()
         pos, aim, lens, fstop, focus = self._params(u)
-        pos = self._avoid_occlusion(pos, aim)
+        # Occlusion rescue is opt-in per shot; the heuristic misfired on
+        # close two-shots and pulled lenses through tabletop groupings.
+        if self.opts.get("rescue"):
+            pos = self._avoid_occlusion(pos, aim)
         cam = self._cam
         cam.location = pos
         direction = aim - pos
