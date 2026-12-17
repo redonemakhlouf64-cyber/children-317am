@@ -379,7 +379,10 @@ class CameraRig:
         if not zs:
             return
         zs.sort()
-        self.aim.z = zs[len(zs) // 2] + 0.02
+        # High/crane lenses look down at the group; centring on the eyes
+        # crops the seated bodies at the frame bottom, so aim lower.
+        drop = {"high": 0.34, "crane": 0.24}.get(self.preset, 0.0)
+        self.aim.z = zs[len(zs) // 2] + 0.02 - drop
 
     def update(self, local_frame: int, world_positions=None):
         u = local_frame / max(1, self.shot["frames"] - 1)

@@ -661,11 +661,11 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
         p["leg_r"] = 54.0
         p["knee_l"] = -62.0
         p["knee_r"] = -58.0
-        p["arm_l"] = 66.0
-        p["arm_r"] = 62.0
-        p["elbow_l"] = 74.0
-        p["elbow_r"] = 70.0
-        p["lean"] = 20.0
+        p["arm_l"] = 34.0
+        p["arm_r"] = 30.0
+        p["elbow_l"] = 22.0
+        p["elbow_r"] = 19.0
+        p["lean"] = 18.0
         p["head_tilt"] = -14.0
     elif clip == "reach":
         p["arm_r"] = -64.0

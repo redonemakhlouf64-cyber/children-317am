@@ -2,23 +2,23 @@
   "total_count": 1,
   "artifacts": [
     {
-      "id": 17035938757,
-      "node_id": "MDg6QXJ0aWZhY3QxNzAzNTkzODc1Nw==",
-      "name": "smoke-12",
-      "size_in_bytes": 43739164,
-      "url": "https://api.github.com/repos/redonemakhlouf64-cyber/children-317am/actions/artifacts/17035938757",
-      "archive_download_url": "https://api.github.com/repos/redonemakhlouf64-cyber/children-317am/actions/artifacts/17035938757/zip",
+      "id": 17101061868,
+      "node_id": "MDg6QXJ0aWZhY3QxNzEwMTA2MTg2OA==",
+      "name": "smoke-13",
+      "size_in_bytes": 43485563,
+      "url": "https://api.github.com/repos/redonemakhlouf64-cyber/children-317am/actions/artifacts/17101061868",
+      "archive_download_url": "https://api.github.com/repos/redonemakhlouf64-cyber/children-317am/actions/artifacts/17101061868/zip",
       "expired": false,
-      "digest": "sha256:91e01b94ad4a69c9839166f0767aa6916eb670d5a8b0543acdcee1a8050bcda7",
-      "created_at": "2026-12-16T19:01:03Z",
-      "updated_at": "2026-12-16T19:01:03Z",
-      "expires_at": "2026-12-30T19:01:01Z",
+      "digest": "sha256:2848be0e53ccb131646101dc67e492efd7d7985f8b8c220c638f4f4cea4deb19",
+      "created_at": "2026-12-17T09:42:00Z",
+      "updated_at": "2026-12-17T09:42:00Z",
+      "expires_at": "2026-12-31T09:41:58Z",
       "workflow_run": {
-        "id": 49877219528,
+        "id": 50021861763,
         "repository_id": 1498999352,
         "head_repository_id": 1498999352,
         "head_branch": "master",
-        "head_sha": "dd54416768e13c54f54bcfe7f17ab24e6e4d0aab"
+        "head_sha": "4a7c6dc7eb90c8f61788d5bef79fb85cca7fe22e"
       }
     }
   ]
