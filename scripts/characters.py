@@ -633,10 +633,14 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
         p["lean"] = 6.0
     elif clip in ("sit", "sleep", "wake"):
         p["hip_drop"] = 0.30
-        p["leg_l"] = 21.0
-        p["leg_r"] = 18.0
-        p["knee_l"] = -62.0
-        p["knee_r"] = -58.0
+        # The cut-out rig can only swing limbs inside the picture plane, so a
+        # forward thigh reads as a sideways splay. Keep the thighs almost
+        # vertical and fold the shins back under the dress: a compact sitting
+        # silhouette with no splits.
+        p["leg_l"] = 12.0
+        p["leg_r"] = 10.0
+        p["knee_l"] = -100.0
+        p["knee_r"] = -96.0
         p["arm_l"] = 7.0
         p["arm_r"] = 7.0
         p["elbow_l"] = 24.0
