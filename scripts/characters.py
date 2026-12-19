@@ -633,10 +633,10 @@ def apply_pose(c, t: float, clip: str = "idle", amp: float = 1.0,
         p["lean"] = 6.0
     elif clip in ("sit", "sleep", "wake"):
         p["hip_drop"] = 0.30
-        p["leg_l"] = 36.0
-        p["leg_r"] = 33.0
-        p["knee_l"] = -30.0
-        p["knee_r"] = -27.0
+        p["leg_l"] = 21.0
+        p["leg_r"] = 18.0
+        p["knee_l"] = -62.0
+        p["knee_r"] = -58.0
         p["arm_l"] = 7.0
         p["arm_r"] = 7.0
         p["elbow_l"] = 24.0
